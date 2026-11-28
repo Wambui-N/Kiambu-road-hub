@@ -5,14 +5,12 @@ import Image from 'next/image'
 import Script from 'next/script'
 import { createClient } from '@/lib/supabase/server'
 import { SECTION_COLORS } from '@/data/seed/categories'
-import SectorsSidebar from '@/components/layout/sectors-sidebar'
 import ShareBar from '@/components/share-bar'
 import { articleJsonLd } from '@/lib/seo'
-import { Badge } from '@/components/ui/badge'
-import { Calendar, Clock, User } from 'lucide-react'
+import { Calendar, Clock, User, Plane, MessageCircle } from 'lucide-react'
 import type { Article } from '@/types/database'
 import ArticleContent from '@/components/journal/article-content'
-import ReadingProgress from '@/components/journal/reading-progress'
+import PageHero from '@/components/shared/page-hero'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -95,78 +93,52 @@ export default async function ArticleDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
       />
-      <ReadingProgress />
       <ShareBar url={articleUrl} title={article.title} variant="popup" />
 
-      <div className="min-h-screen bg-background">
-        {/* Section badge + breadcrumb */}
-        <div className="bg-card border-b border-border py-3">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-              <Link href="/" className="hover:text-foreground">Home</Link>
-              <span>/</span>
-              <Link href="/journal" className="hover:text-foreground">Journal</Link>
-              {article.section && (
-                <>
-                  <span>/</span>
-                  <Link href={`/journal/${article.section.slug}`} className="hover:text-foreground">
-                    {article.section.name}
-                  </Link>
-                </>
-              )}
-              <span>/</span>
-              <span className="truncate max-w-[160px] text-foreground">{article.title}</span>
-            </nav>
+      <div className="min-h-screen bg-brand-surface">
+        <PageHero
+          size="compact"
+          label={article.section?.name}
+          title={article.title}
+          breadcrumb={[
+            { label: 'Home', href: '/' },
+            { label: 'Magazine', href: '/journal' },
+            ...(article.section ? [{ label: article.section.name, href: `/journal/${article.section.slug}` }] : []),
+          ]}
+        >
+          <div className="flex flex-wrap items-center gap-4 text-sm text-white/70">
+            {article.author_name && (
+              <span className="flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5" />
+                {article.author_name}
+              </span>
+            )}
+            {article.published_at && (
+              <span className="flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5" />
+                {new Date(article.published_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </span>
+            )}
+            {article.read_time_minutes && (
+              <span className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                {article.read_time_minutes} min read
+              </span>
+            )}
           </div>
-        </div>
+        </PageHero>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="lg:flex lg:gap-10">
+          <div>
             {/* Article content */}
-            <article className="lg:flex-1 max-w-3xl">
-              {/* Section badge & meta */}
-              <div className="mb-5">
-                {article.section && (
-                  <Link href={`/journal/${article.section.slug}`}>
-                    <Badge className="text-xs font-mono mb-3 text-white border-0 hover:opacity-90" style={{ backgroundColor: sectionColor }}>
-                      {article.section.name}
-                    </Badge>
-                  </Link>
-                )}
-
-                <h1 className="font-display text-3xl sm:text-4xl font-medium text-foreground leading-tight mb-4">
-                  {article.title}
-                </h1>
-
-                <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                  {article.author_name && (
-                    <span className="flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5" />
-                      {article.author_name}
-                    </span>
-                  )}
-                  {article.published_at && (
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {new Date(article.published_at).toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric' })}
-                    </span>
-                  )}
-                  {article.read_time_minutes && (
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" />
-                      {article.read_time_minutes} min read
-                    </span>
-                  )}
-                </div>
-              </div>
-
+            <article className="max-w-3xl mx-auto">
               {/* Social share row - inline */}
               <div className="mb-6">
                 <ShareBar url={articleUrl} title={article.title} variant="inline" />
               </div>
 
               {/* Cover image */}
-              <div className="relative h-72 sm:h-96 rounded-lg overflow-hidden bg-muted mb-8">
+              <div className="relative h-72 sm:h-96 rounded-2xl overflow-hidden bg-muted mb-8">
                 <Image
                   src={imageUrl}
                   alt={article.title}
@@ -194,23 +166,23 @@ export default async function ArticleDetailPage({ params }: Props) {
 
               {/* Travel inquiry embed for travel sections */}
               {isTravelSection && (
-                <div className="mt-8 bg-sage border border-primary/20 rounded-lg p-6">
-                  <h3 className="font-display font-medium text-lg mb-2">Planning a trip?</h3>
+                <div className="mt-8 bg-primary/5 border border-primary/20 rounded-2xl p-6">
+                  <h3 className="font-display font-bold text-lg mb-2">Planning a trip?</h3>
                   <p className="text-sm text-muted-foreground mb-4">
                     Interested in visiting the destinations mentioned in this article? Our travel team can arrange a personalised trip for you.
                   </p>
                   <Link
                     href="/travel"
-                    className="inline-flex items-center bg-primary text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors"
+                    className="inline-flex items-center gap-2 bg-primary text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors"
                   >
-                    ✈️ Make a Travel Inquiry
+                    <Plane className="w-4 h-4" strokeWidth={1.5} /> Make a Travel Inquiry
                   </Link>
                 </div>
               )}
 
               {/* Comments */}
               <div className="mt-12">
-                <h2 className="font-display text-xl font-medium mb-6">
+                <h2 className="font-display text-xl font-bold mb-6">
                   Comments {comments.length > 0 && <span className="text-base text-muted-foreground font-normal">({comments.length})</span>}
                 </h2>
 
@@ -219,7 +191,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                 ) : (
                   <div className="space-y-4 mb-8">
                     {comments.map((c) => (
-                      <div key={c.id} className="bg-card rounded-lg border border-border p-4">
+                      <div key={c.id} className="bg-white rounded-xl border border-border p-4">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-semibold text-sm">{c.commenter_name}</span>
                           <span className="text-xs font-mono text-muted-foreground">
@@ -236,17 +208,10 @@ export default async function ArticleDetailPage({ params }: Props) {
                   href={`/journal/article/${slug}/comment`}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                 >
-                  💬 Leave a comment
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.5} /> Leave a comment
                 </Link>
               </div>
             </article>
-
-            {/* Sectors sidebar */}
-            <div className="lg:w-64 mt-10 lg:mt-0 shrink-0">
-              <div className="lg:sticky lg:top-24">
-                <SectorsSidebar variant="sidebar" />
-              </div>
-            </div>
           </div>
         </div>
       </div>

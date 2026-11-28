@@ -4,6 +4,8 @@ import { createClient } from '@/lib/supabase/server'
 import BusinessCard from '@/components/directory/business-card'
 import SearchFilters from '@/components/directory/search-filters'
 import { Skeleton } from '@/components/ui/skeleton'
+import PageHero from '@/components/shared/page-hero'
+import { SearchX } from 'lucide-react'
 import type { Business } from '@/types/database'
 
 export const metadata: Metadata = {
@@ -82,22 +84,19 @@ export default async function SearchPage({ searchParams }: Props) {
   const query = params.q ?? ''
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      {/* Search header */}
-      <div className="bg-primary py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-3xl font-bold text-white mb-2">
-            {query ? `Results for "${query}"` : 'Search Businesses'}
-          </h1>
-          <p className="text-white/70 text-sm font-mono">
-            {businesses.length > 0
-              ? `${businesses.length} business${businesses.length !== 1 ? 'es' : ''} found`
-              : 'No businesses found'}
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="compact"
+        label="Search"
+        title={query ? `Results for "${query}"` : 'Search Businesses'}
+        description={
+          businesses.length > 0
+            ? `${businesses.length} business${businesses.length !== 1 ? 'es' : ''} found`
+            : 'No businesses found'
+        }
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8">
         <Suspense>
           <SearchFilters
             currentQuery={query}
@@ -114,7 +113,7 @@ export default async function SearchPage({ searchParams }: Props) {
           </div>
         ) : (
           <div className="text-center py-24">
-            <p className="text-5xl mb-4">🔍</p>
+            <SearchX className="w-12 h-12 text-primary mx-auto mb-4" strokeWidth={1.5} />
             <h3 className="font-display text-xl font-semibold mb-2">
               {query ? `No results for "${query}"` : 'Start searching'}
             </h3>

@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Script from 'next/script'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Tag } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import ProductOutletList from './product-outlet-list'
 import { breadcrumbJsonLd, productJsonLd } from '@/lib/seo'
@@ -15,10 +15,10 @@ interface Props {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  groceries: '🛒 Groceries',
-  fuel: '⛽ Fuel',
-  medical: '💊 Medical',
-  dining: '🍽️ Dining',
+  groceries: 'Groceries',
+  fuel: 'Fuel',
+  medical: 'Medical',
+  dining: 'Dining',
 }
 
 async function getProductData(slug: string) {
@@ -134,7 +134,7 @@ export default async function ProductPricePage({ params }: Props) {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {rows.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-2xl border border-border">
-            <p className="text-4xl mb-3">🏷️</p>
+            <Tag className="w-10 h-10 text-primary mx-auto mb-3" strokeWidth={1.5} />
             <p className="font-semibold mb-1">No prices recorded yet for {item.name}</p>
             <p className="text-sm text-muted-foreground">Check back soon, or submit one from the price comparison page.</p>
           </div>

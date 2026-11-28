@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, type ComponentType } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Copy, Check } from 'lucide-react'
+import { X, Copy, Check, Mail, Linkedin } from 'lucide-react'
+import { SiFacebook, SiX, SiPinterest, SiInstagram, SiWhatsapp } from 'react-icons/si'
 
 interface ShareBarProps {
   url: string
@@ -12,7 +13,7 @@ interface ShareBarProps {
 
 interface ShareButton {
   label: string
-  icon: string
+  icon: ComponentType<{ className?: string }>
   color: string
   getUrl: (url: string, title: string) => string | 'clipboard'
 }
@@ -20,43 +21,43 @@ interface ShareButton {
 const SHARE_BUTTONS: ShareButton[] = [
   {
     label: 'Email',
-    icon: '✉️',
+    icon: Mail,
     color: '#6B7280',
     getUrl: (url, title) => `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`,
   },
   {
     label: 'Facebook',
-    icon: '📘',
+    icon: SiFacebook,
     color: '#1877F2',
     getUrl: (url) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
   },
   {
     label: 'X / Twitter',
-    icon: '🐦',
+    icon: SiX,
     color: '#000000',
     getUrl: (url, title) => `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
   },
   {
     label: 'Pinterest',
-    icon: '📌',
+    icon: SiPinterest,
     color: '#E60023',
     getUrl: (url) => `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}`,
   },
   {
     label: 'LinkedIn',
-    icon: '💼',
+    icon: Linkedin,
     color: '#0A66C2',
     getUrl: (url) => `https://www.linkedin.com/shareArticle?url=${encodeURIComponent(url)}`,
   },
   {
     label: 'Instagram',
-    icon: '📸',
+    icon: SiInstagram,
     color: '#E1306C',
     getUrl: () => 'clipboard',
   },
   {
     label: 'WhatsApp',
-    icon: '💬',
+    icon: SiWhatsapp,
     color: '#25D366',
     getUrl: (url, title) => `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
   },
@@ -91,7 +92,7 @@ function ShareButtons({ url, title }: { url: string; title: string }) {
             className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold hover:scale-110 transition-transform shadow-sm"
             style={{ backgroundColor: btn.color }}
           >
-            {btn.label === 'Instagram' && copied ? <Check className="w-4 h-4" /> : btn.icon}
+            {btn.label === 'Instagram' && copied ? <Check className="w-4 h-4" /> : <btn.icon className="w-4 h-4" />}
           </button>
         ))}
 
@@ -130,7 +131,7 @@ export default function ShareBar({ url, title, variant = 'inline' }: ShareBarPro
 
   if (variant === 'inline') {
     return (
-      <div className="bg-card rounded-lg border border-border p-6">
+      <div className="bg-white rounded-2xl border border-border p-6">
         <ShareButtons url={url} title={title} />
       </div>
     )
@@ -152,10 +153,10 @@ export default function ShareBar({ url, title, variant = 'inline' }: ShareBarPro
               }
             }}
             title={btn.label}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs hover:scale-110 transition-transform"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs hover:scale-110 transition-transform shadow-md"
             style={{ backgroundColor: btn.color }}
           >
-            {btn.icon}
+            <btn.icon className="w-3.5 h-3.5" />
           </button>
         ))}
       </div>
@@ -173,7 +174,7 @@ export default function ShareBar({ url, title, variant = 'inline' }: ShareBarPro
             transition={{ type: 'spring', damping: 18 }}
             className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4"
           >
-            <div className="bg-card rounded-lg border border-border shadow-sm p-6">
+            <div className="bg-white rounded-2xl border border-border shadow-xl p-6">
               <div className="flex items-center justify-between mb-4">
                 <span className="font-semibold text-sm">Enjoy this blog? Please spread the word :)</span>
                 <button

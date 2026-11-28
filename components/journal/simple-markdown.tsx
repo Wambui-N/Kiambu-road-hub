@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Check } from 'lucide-react'
 
 /**
  * Renders plain-text content with a small convention so admins can write
@@ -32,7 +33,7 @@ export default function SimpleMarkdown({ text }: { text: string }) {
       <ul key={nodes.length} className="space-y-2">
         {listItems.map((item, j) => (
           <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground">
-            <span className="text-primary font-bold mt-0.5">✓</span>
+            <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
             {item}
           </li>
         ))}

@@ -7,6 +7,9 @@ import PriceComparisonList from './price-comparison-list'
 import SubmitPriceForm from './submit-price-form'
 import { breadcrumbJsonLd, collectionPageJsonLd } from '@/lib/seo'
 import type { PriceRow } from '@/components/prices/types'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
+import { Tag, Check } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Prices at a Glance',
@@ -100,24 +103,25 @@ export default async function PricesPage({ searchParams }: Props) {
   })
 
   return (
-    <div className="min-h-screen bg-brand-surface">
+    <div className="min-h-screen bg-background">
       <Script id="prices-breadcrumb-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <Script id="prices-collection-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Kiambu Road Explorer</p>
-          <h1 className="font-display text-4xl font-bold text-white mb-2">Price Comparison</h1>
-          <p className="text-white/70 text-sm max-w-xl">
-            Compare community-sourced prices for everyday goods and services across outlets along Kiambu Road.
-            Updated regularly by our community.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.prices}
+        label="Make every shilling count"
+        title="Price Comparison"
+        description="Price Comparison brings together prices of selected products and services from different businesses. Whether you are looking for the best deal, checking what different shops charge, or simply planning your next purchase, we make the search a little easier."
+      >
+        <p className="text-white/70 text-sm sm:text-base font-semibold">
+          Compare before you buy. Choose with confidence. <span className="text-accent">Updated every week.</span>
+        </p>
+      </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {!hasData && !params.category && !params.q ? (
           <div className="text-center py-20">
-            <div className="text-6xl mb-5">🏷️</div>
+            <Tag className="w-14 h-14 text-primary mx-auto mb-5" strokeWidth={1.5} />
             <h2 className="font-display text-2xl font-semibold mb-3">Price data coming soon</h2>
             <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8">
               Our team is gathering local price data. This section will be updated regularly once live.
@@ -161,15 +165,15 @@ export default async function PricesPage({ searchParams }: Props) {
             </p>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                 Submitted prices are reviewed within 24 hours
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                 All data includes a &ldquo;Last updated&rdquo; timestamp
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">✓</span>
+                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                 <Link href="/directory/retail-shopping" className="text-primary hover:underline">Browse the retail directory</Link> for store details
               </li>
             </ul>

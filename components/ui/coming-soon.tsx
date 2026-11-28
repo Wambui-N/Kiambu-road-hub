@@ -1,9 +1,10 @@
 import Link from 'next/link'
+import { Check, type LucideIcon } from 'lucide-react'
 
 interface ComingSoonProps {
   title: string
   description: string
-  icon: string
+  icon: LucideIcon
   features?: string[]
   ctaLabel?: string
   ctaHref?: string
@@ -12,7 +13,7 @@ interface ComingSoonProps {
 export default function ComingSoon({
   title,
   description,
-  icon,
+  icon: Icon,
   features = [],
   ctaLabel = 'Back to Directory',
   ctaHref = '/directory',
@@ -30,7 +31,7 @@ export default function ComingSoon({
 
       <div className="flex-1 flex items-center justify-center px-4 py-20">
         <div className="text-center max-w-md">
-          <div className="text-7xl mb-6">{icon}</div>
+          <Icon className="w-16 h-16 text-primary mx-auto mb-6" strokeWidth={1.5} />
           <h2 className="font-display text-2xl font-bold text-foreground mb-3">
             We&rsquo;re working on it
           </h2>
@@ -42,7 +43,7 @@ export default function ComingSoon({
             <ul className="text-left bg-white rounded-2xl border border-border p-6 mb-8 space-y-3">
               {features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary font-bold mt-0.5">✓</span>
+                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                   {f}
                 </li>
               ))}

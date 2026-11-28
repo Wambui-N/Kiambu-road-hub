@@ -7,27 +7,29 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
-import { ChevronDown, CheckCircle2, Loader2, MessageCircle, Phone } from 'lucide-react'
+import { ChevronDown, CheckCircle2, Loader2, MessageCircle, Phone, Users, Smartphone, Share2, Star, Check } from 'lucide-react'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
 
 const WHY_ADVERTISE = [
   {
-    icon: '👥',
+    icon: Users,
     text: 'We target a nucleus audience of over 40,000 people who reside within the Kiambu, Ruaka, and Gigiri areas. The majority are able and ready consumers of many products and services',
   },
   {
-    icon: '📱',
+    icon: Smartphone,
     text: 'We reach over 2,000 people by sms every week and 10,000 by email in the greater Nairobi area every month',
   },
   {
-    icon: '💬',
+    icon: MessageCircle,
     text: 'The advertisement is connected to your WhatsApp. Customers will reach you directly',
   },
   {
-    icon: '📲',
+    icon: Share2,
     text: 'We engage our readers on social media daily, attracting attention to our site, which gives you potential exposure',
   },
   {
-    icon: '⭐',
+    icon: Star,
     text: 'We carry a brief feature promoting all the main advertisers',
   },
 ]
@@ -113,17 +115,14 @@ export default function AdvertisePage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      {/* Hero */}
-      <div className="bg-primary py-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Grow Your Business</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Advertise with Us</h1>
-          <p className="text-white/80 text-lg leading-relaxed max-w-2xl">
-            We connect you to a modern and highly dynamic residential and commercial community.
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.advertise}
+        label="Grow Your Business"
+        title="Advertise with Us"
+        description="We connect you to a modern and highly dynamic residential and commercial community."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
 
@@ -160,7 +159,7 @@ export default function AdvertisePage() {
                 transition={{ delay: i * 0.07 }}
                 className="bg-white rounded-2xl border border-border p-5 flex gap-4"
               >
-                <span className="text-2xl shrink-0">{item.icon}</span>
+                <item.icon className="w-7 h-7 text-primary shrink-0" strokeWidth={1.5} />
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
               </motion.div>
             ))}
@@ -235,7 +234,7 @@ export default function AdvertisePage() {
               <ul className="space-y-2.5 flex-1">
                 {EXPLORER_PACKAGE_FEATURES.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="text-primary font-bold mt-0.5">✓</span>
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                     {feature}
                   </li>
                 ))}
@@ -248,7 +247,7 @@ export default function AdvertisePage() {
               <ul className="space-y-2.5 flex-1">
                 {PREMIUM_LISTING_FEATURES.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="text-primary font-bold mt-0.5">✓</span>
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                     {feature}
                   </li>
                 ))}

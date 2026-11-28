@@ -9,6 +9,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { CheckCircle2, Loader2 } from 'lucide-react'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
 
 export default function TalentSearchPage() {
   const [loading, setLoading] = useState(false)
@@ -48,18 +50,18 @@ export default function TalentSearchPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-brand-surface flex items-center justify-center px-4">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white rounded-2xl border border-border p-10 text-center max-w-md"
+          className="bg-card rounded-lg border border-border p-10 text-center max-w-md"
         >
           <CheckCircle2 className="w-16 h-16 text-primary mx-auto mb-4" />
-          <h2 className="font-display text-2xl font-bold mb-3">Inquiry Received!</h2>
+          <h2 className="font-display text-2xl font-medium mb-3">Inquiry Received!</h2>
           <p className="text-muted-foreground text-sm mb-6">
             We&apos;ll be in touch within 24 hours with suitable candidates from our network.
           </p>
-          <Link href="/jobs" className="inline-flex items-center justify-center bg-primary text-white px-8 py-3 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors">
+          <Link href="/jobs" className="inline-flex items-center justify-center bg-accent text-accent-foreground px-8 py-3 rounded-md text-sm font-semibold hover:bg-accent/85 transition-colors">
             Back to Jobs Board
           </Link>
         </motion.div>
@@ -68,16 +70,14 @@ export default function TalentSearchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Kiambu Road Explorer</p>
-          <h1 className="font-display text-4xl font-bold text-white mb-2">Talent Search</h1>
-          <p className="text-white/75 text-sm max-w-xl">
-            Looking for the right candidate? Tell us who you need and we&apos;ll connect you with qualified talent from our community.
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.talentSearch}
+        label="Kiambu Road Explorer"
+        title="Talent Search"
+        description="Looking for the right candidate? Tell us who you need and we'll connect you with qualified talent from our community."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="lg:flex lg:gap-10">

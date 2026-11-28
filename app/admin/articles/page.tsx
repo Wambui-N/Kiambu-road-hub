@@ -46,7 +46,7 @@ export default async function AdminArticlesPage() {
           <div className="text-center py-16">
             <p className="text-4xl mb-4">📝</p>
             <h3 className="font-semibold mb-2">No articles yet</h3>
-            <p className="text-sm text-muted-foreground mb-4">Create your first journal article.</p>
+            <p className="text-sm text-muted-foreground mb-4">Create your first magazine article.</p>
             <Link href="/admin/articles/new">
               <Button className="bg-primary hover:bg-primary/90">
                 <Plus className="w-4 h-4 mr-1" /> Write Article

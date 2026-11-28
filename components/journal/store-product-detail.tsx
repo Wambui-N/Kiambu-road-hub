@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import { ShoppingCart, CheckCircle2 } from 'lucide-react'
+import { ShoppingCart, CheckCircle2, BookOpen, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/lib/hooks/use-cart'
 import type { StoreProduct } from '@/types/database'
 
@@ -37,7 +37,9 @@ export default function StoreProductDetail({ product, sectionColor }: { product:
           {imageUrl ? (
             <Image src={imageUrl} alt={product.name} fill className="object-cover" />
           ) : (
-            <span className="text-6xl">{isEbook ? '📖' : '🛍️'}</span>
+            isEbook
+              ? <BookOpen className="w-16 h-16 text-primary" strokeWidth={1.5} />
+              : <ShoppingBag className="w-16 h-16 text-primary" strokeWidth={1.5} />
           )}
         </div>
       </div>

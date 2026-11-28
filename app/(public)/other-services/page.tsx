@@ -1,5 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
+import { Globe, Palette, PenLine, BarChart3, Megaphone, Laptop, Leaf, Plane } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Other Services',
@@ -10,32 +13,32 @@ export const metadata: Metadata = {
 
 const SERVICES = [
   {
-    icon: '🌐',
+    icon: Globe,
     title: 'Web & Social Media',
     desc: 'Development and maintenance of websites, social media accounts, and online campaigns.',
   },
   {
-    icon: '🎨',
+    icon: Palette,
     title: 'Graphic Design & 3D',
     desc: 'All things Graphic Design and 3D animations for your brand and marketing materials.',
   },
   {
-    icon: '✍️',
+    icon: PenLine,
     title: 'Content Writing',
     desc: 'Writing blogs, company publications, and editorial content that engages your audience.',
   },
   {
-    icon: '📊',
+    icon: BarChart3,
     title: 'Business Planning',
     desc: 'Business and project management plans tailored to your goals and industry.',
   },
   {
-    icon: '📣',
+    icon: Megaphone,
     title: 'Marketing & Training',
     desc: 'Marketing and customer service training to help your team grow your business.',
   },
   {
-    icon: '💻',
+    icon: Laptop,
     title: 'IT & AI Training',
     desc: 'Practical IT and AI training courses for individuals and corporate teams.',
   },
@@ -43,16 +46,14 @@ const SERVICES = [
 
 export default function OtherServicesPage() {
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">What We Do</p>
-          <h1 className="font-display text-4xl font-bold text-white mb-3">Other Services</h1>
-          <p className="text-white/75 text-sm max-w-2xl">
-            Kiambu Road Explorer is a powerhouse of skills and expertise ready to serve individuals, companies, and businesses.
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.otherServices}
+        label="What We Do"
+        title="Other Services"
+        description="Kiambu Road Explorer is a powerhouse of skills and expertise ready to serve individuals, companies, and businesses."
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
 
@@ -63,7 +64,7 @@ export default function OtherServicesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {SERVICES.map((service, i) => (
               <div key={i} className="bg-white rounded-2xl border border-border p-6 flex gap-4">
-                <span className="text-3xl shrink-0">{service.icon}</span>
+                <service.icon className="w-8 h-8 text-primary shrink-0" strokeWidth={1.5} />
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">{service.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{service.desc}</p>
@@ -84,13 +85,13 @@ export default function OtherServicesPage() {
               href="#"
               className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary hover:text-white transition-colors"
             >
-              🌿 Environment Services
+              <Leaf className="w-4 h-4" strokeWidth={1.5} /> Environment Services
             </a>
             <Link
               href="/travel"
               className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-primary hover:text-white transition-colors"
             >
-              ✈️ Travel Services
+              <Plane className="w-4 h-4" strokeWidth={1.5} /> Travel Services
             </Link>
           </div>
         </section>

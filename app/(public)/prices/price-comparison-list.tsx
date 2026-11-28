@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
-import { LocateFixed } from 'lucide-react'
+import { LocateFixed, SearchX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Table, TableHeader, TableBody, TableRow, TableHead } from '@/components/ui/table'
 import { OutletTableRow, OutletCard } from '@/components/prices/outlet-row'
@@ -79,7 +79,7 @@ export default function PriceComparisonList({ rows, min, max, outlet, sort = 'pr
   if (sorted.length === 0) {
     return (
       <div className="text-center py-16 bg-white rounded-2xl border border-border">
-        <div className="text-5xl mb-4">🔍</div>
+        <SearchX className="w-12 h-12 text-primary mx-auto mb-4" strokeWidth={1.5} />
         <p className="font-semibold mb-1">No prices match your filters</p>
         <p className="text-sm text-muted-foreground">Try widening your price range or clearing the outlet filter.</p>
       </div>

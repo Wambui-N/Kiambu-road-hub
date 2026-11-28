@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { JOURNAL_SECTIONS, SECTION_COLORS } from '@/data/seed/categories'
-import SectorsSidebar from '@/components/layout/sectors-sidebar'
 import AgencyServiceDetail from '@/components/journal/agency-service-detail'
 import RetreatPackageDetail from '@/components/journal/retreat-package-detail'
 import CommunityProgrammeDetail from '@/components/journal/community-programme-detail'
@@ -67,7 +66,7 @@ export default async function JournalItemPage({ params }: Props) {
           <nav className="text-xs text-muted-foreground flex items-center gap-1.5 font-mono">
             <Link href="/" className="hover:text-foreground">Home</Link>
             <span>/</span>
-            <Link href="/journal" className="hover:text-foreground">Journal</Link>
+            <Link href="/journal" className="hover:text-foreground">Magazine</Link>
             <span>/</span>
             <Link href={`/journal/${sectionSlug}`} className="hover:text-foreground">{section.name}</Link>
             <span>/</span>
@@ -77,20 +76,10 @@ export default async function JournalItemPage({ params }: Props) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="lg:flex lg:gap-10">
-          <div className="lg:flex-1">
-            {result.kind === 'agency_service' && <AgencyServiceDetail service={result.data} sectionColor={sectionColor} />}
-            {result.kind === 'retreat_package' && <RetreatPackageDetail pkg={result.data} sectionColor={sectionColor} />}
-            {result.kind === 'community_programme' && <CommunityProgrammeDetail programme={result.data} sectionColor={sectionColor} />}
-            {result.kind === 'store_product' && <StoreProductDetail product={result.data} sectionColor={sectionColor} />}
-          </div>
-
-          <div className="lg:w-64 mt-10 lg:mt-0 shrink-0">
-            <div className="lg:sticky lg:top-24">
-              <SectorsSidebar variant="sidebar" />
-            </div>
-          </div>
-        </div>
+        {result.kind === 'agency_service' && <AgencyServiceDetail service={result.data} sectionColor={sectionColor} />}
+        {result.kind === 'retreat_package' && <RetreatPackageDetail pkg={result.data} sectionColor={sectionColor} />}
+        {result.kind === 'community_programme' && <CommunityProgrammeDetail programme={result.data} sectionColor={sectionColor} />}
+        {result.kind === 'store_product' && <StoreProductDetail product={result.data} sectionColor={sectionColor} />}
       </div>
     </div>
   )

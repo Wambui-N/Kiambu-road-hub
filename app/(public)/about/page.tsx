@@ -1,5 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
+import { FolderOpen, Newspaper, Briefcase, Tag, Plane, Megaphone } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -10,7 +13,7 @@ export const metadata: Metadata = {
 
 const QUICK_LINKS = [
   { label: 'Browse the Directory', href: '/directory' },
-  { label: 'Lifestyle Journal', href: '/journal' },
+  { label: 'Community Magazine', href: '/journal' },
   { label: 'List Your Business', href: '/list-your-business' },
   { label: 'Jobs Board', href: '/jobs' },
   { label: 'Travel Bookings', href: '/travel' },
@@ -19,13 +22,8 @@ const QUICK_LINKS = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Our Story</p>
-          <h1 className="font-display text-4xl font-bold text-white">About Us</h1>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero size="large" image={HERO_IMAGES.about} label="Our Story" title="About Us" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="lg:flex lg:gap-12">
@@ -75,44 +73,44 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {[
                   {
-                    icon: '🗂️',
+                    icon: FolderOpen,
                     title: 'Business Directory',
                     desc: 'Comprehensive listings across 16 categories — from food and health to professional services and leisure.',
                     href: '/directory',
                   },
                   {
-                    icon: '📰',
-                    title: 'Lifestyle Journal',
+                    icon: Newspaper,
+                    title: 'Community Magazine',
                     desc: 'Editorial content covering health, travel, community news, business insights, and local stories.',
                     href: '/journal',
                   },
                   {
-                    icon: '💼',
+                    icon: Briefcase,
                     title: 'Jobs Board',
                     desc: 'Local employment opportunities connecting job seekers with Kiambu Road businesses.',
                     href: '/jobs',
                   },
                   {
-                    icon: '🏷️',
+                    icon: Tag,
                     title: 'Price Guide',
                     desc: 'Community-sourced price comparisons for groceries, fuel, and everyday services.',
                     href: '/prices',
                   },
                   {
-                    icon: '✈️',
+                    icon: Plane,
                     title: 'Travel Bookings',
                     desc: 'Hiking, camping, safaris, honeymoons and hotel bookings arranged for you.',
                     href: '/travel',
                   },
                   {
-                    icon: '📣',
+                    icon: Megaphone,
                     title: 'Advertise With Us',
-                    desc: 'Reach 40,000+ residents along Kiambu Road through our directory and journal.',
+                    desc: 'Reach 40,000+ residents along Kiambu Road through our directory and magazine.',
                     href: '/advertise',
                   },
                 ].map((item) => (
                   <Link key={item.title} href={item.href} className="bg-white rounded-2xl border border-border p-6 hover:border-primary hover:shadow-sm transition-all">
-                    <span className="text-3xl block mb-3">{item.icon}</span>
+                    <item.icon className="w-8 h-8 text-primary block mb-3" strokeWidth={1.5} />
                     <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                   </Link>

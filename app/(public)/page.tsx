@@ -13,7 +13,7 @@ import type { Area, Business, Category, AdSlot as AdSlotType } from '@/types/dat
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Kiambu Road Explorer — Business Directory & Lifestyle Journal',
+  title: 'Kiambu Road Explorer — Business Directory & Community Magazine',
   description:
     'Your complete online business directory for Kiambu Road, Nairobi. Find restaurants, hotels, hospitals, schools and more.',
   alternates: { canonical: 'https://kiamburoad.com' },

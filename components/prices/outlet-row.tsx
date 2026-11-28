@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TrendingDown } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { TableRow, TableCell } from '@/components/ui/table'
 import OutletActionButtons from './outlet-action-buttons'
@@ -44,7 +45,9 @@ export function OutletTableRow({ row, isBestPrice, distanceLabel, showProduct = 
         <div className="flex items-center gap-2">
           <span className="font-bold">{row.currency} {Number(row.amount).toLocaleString()}</span>
           {isBestPrice && (
-            <Badge className="bg-green-600 text-white text-[10px]">🟢 Lowest Price</Badge>
+            <Badge className="bg-green-600 text-white text-[10px] gap-1">
+              <TrendingDown className="w-3 h-3" strokeWidth={2} /> Lowest Price
+            </Badge>
           )}
         </div>
       </TableCell>
@@ -69,7 +72,11 @@ export function OutletCard({ row, isBestPrice, distanceLabel, showProduct = true
           )}
           <p className="text-sm text-muted-foreground">{row.storeName}</p>
         </div>
-        {isBestPrice && <Badge className="bg-green-600 text-white text-[10px] shrink-0">🟢 Lowest Price</Badge>}
+        {isBestPrice && (
+          <Badge className="bg-green-600 text-white text-[10px] shrink-0 gap-1">
+            <TrendingDown className="w-3 h-3" strokeWidth={2} /> Lowest Price
+          </Badge>
+        )}
       </div>
 
       <p className="text-xl font-bold text-foreground">

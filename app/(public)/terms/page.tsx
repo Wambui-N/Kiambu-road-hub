@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import PageHero from '@/components/shared/page-hero'
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
@@ -16,7 +17,7 @@ const TERMS = [
   },
   {
     heading: 'Use of the Directory',
-    body: 'Kiambu Road Explorer provides a business directory and lifestyle journal for the Kiambu Road corridor. The information provided is for general guidance only. We do not guarantee the accuracy, completeness, or currency of business listings and are not responsible for any decisions made based on this information. You may use the directory for personal, non-commercial purposes. Systematic scraping, reproduction, or redistribution of directory data without our written consent is prohibited.',
+    body: 'Kiambu Road Explorer provides a business directory and community magazine for the Kiambu Road corridor. The information provided is for general guidance only. We do not guarantee the accuracy, completeness, or currency of business listings and are not responsible for any decisions made based on this information. You may use the directory for personal, non-commercial purposes. Systematic scraping, reproduction, or redistribution of directory data without our written consent is prohibited.',
   },
   {
     heading: 'Business Listings',
@@ -83,13 +84,8 @@ const FOOTER_LINKS = [
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-bold text-white">Terms &amp; Conditions</h1>
-          <p className="text-white/60 text-sm mt-2 font-mono">Last updated: {LAST_UPDATED}</p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero size="compact" title="Terms & Conditions" description={`Last updated: ${LAST_UPDATED}`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="lg:flex lg:gap-10">

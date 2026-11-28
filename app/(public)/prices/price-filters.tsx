@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/button'
 
 const CATEGORY_OPTIONS = [
   { value: '', label: 'All Categories' },
-  { value: 'groceries', label: '🛒 Groceries' },
-  { value: 'fuel', label: '⛽ Fuel' },
-  { value: 'medical', label: '💊 Medical' },
-  { value: 'dining', label: '🍽️ Dining' },
+  { value: 'groceries', label: 'Groceries' },
+  { value: 'fuel', label: 'Fuel' },
+  { value: 'medical', label: 'Medical' },
+  { value: 'dining', label: 'Dining' },
 ]
 
 const SORT_OPTIONS = [

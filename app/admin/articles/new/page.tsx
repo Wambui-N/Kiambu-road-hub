@@ -17,7 +17,7 @@ export default async function NewArticlePage() {
     <div className="max-w-4xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold">Write Article</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Create a new journal article</p>
+        <p className="text-sm text-muted-foreground mt-0.5">Create a new magazine article</p>
       </div>
       <ArticleForm sections={sections} />
     </div>

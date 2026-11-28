@@ -8,17 +8,22 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
-import { CheckCircle2, Loader2, MessageCircle } from 'lucide-react'
+import {
+  CheckCircle2, Loader2, MessageCircle, Check, Plane,
+  Tent, Mountain, PawPrint, Hotel, Waves, Globe, Heart, Backpack,
+} from 'lucide-react'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
 
 const TRAVEL_TYPES = [
-  { label: '🏕️ Camping', value: 'camping' },
-  { label: '🏔️ Hiking', value: 'hiking' },
-  { label: '🦒 Safari', value: 'safari' },
-  { label: '🏨 Hotel Bookings', value: 'hotel-bookings' },
-  { label: '🛥️ Beach & Coast', value: 'beach-coast' },
-  { label: '🌍 Africa Touring', value: 'africa-touring' },
-  { label: '💐 Honeymoon', value: 'honeymoon' },
-  { label: '🎒 Budget Travel', value: 'budget-travel' },
+  { label: 'Camping', value: 'camping', icon: Tent },
+  { label: 'Hiking', value: 'hiking', icon: Mountain },
+  { label: 'Safari', value: 'safari', icon: PawPrint },
+  { label: 'Hotel Bookings', value: 'hotel-bookings', icon: Hotel },
+  { label: 'Beach & Coast', value: 'beach-coast', icon: Waves },
+  { label: 'Africa Touring', value: 'africa-touring', icon: Globe },
+  { label: 'Honeymoon', value: 'honeymoon', icon: Heart },
+  { label: 'Budget Travel', value: 'budget-travel', icon: Backpack },
 ]
 
 const BUDGET_RANGES = [
@@ -85,22 +90,19 @@ export default function TravelPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-brand-surface flex items-center justify-center px-4">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white rounded-2xl border border-border p-10 text-center max-w-md w-full"
+          className="bg-card rounded-lg border border-border p-10 text-center max-w-md w-full"
         >
           <CheckCircle2 className="w-16 h-16 text-primary mx-auto mb-4" />
-          <h2 className="font-display text-2xl font-bold mb-3">Inquiry Received!</h2>
+          <h2 className="font-display text-2xl font-medium mb-3">Inquiry Received!</h2>
           <p className="text-muted-foreground text-sm leading-relaxed mb-6">
             Thank you, {form.name}! Our travel team will contact you within 24 hours to discuss your trip.
             Check your email for a confirmation message.
           </p>
-          <Button
-            className="bg-primary hover:bg-primary/90"
-            onClick={() => { setSubmitted(false); setForm(EMPTY) }}
-          >
+          <Button onClick={() => { setSubmitted(false); setForm(EMPTY) }}>
             Make Another Inquiry
           </Button>
         </motion.div>
@@ -109,36 +111,33 @@ export default function TravelPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      {/* Hero */}
-      <div className="bg-primary py-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Travel & Adventure</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">
-          Going Places with Us...
-          </h1>
-          <p className="text-white/80 text-base leading-relaxed max-w-2xl mb-5">
-          Contact us for all your tours, safaris and hotel reservations          </p>
-          {/* Service chips */}
-          <div className="flex flex-wrap gap-2">
-            {TRAVEL_TYPES.map((t) => (
-              <span
-                key={t.value}
-                className="text-xs font-mono font-semibold bg-white/20 text-white px-3 py-1.5 rounded-full hover:bg-white/30 transition-colors cursor-default"
-              >
-                {t.label}
-              </span>
-            ))}
-          </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="large"
+        image={HERO_IMAGES.travel}
+        label="Travel & Adventure"
+        title="Going Places with Us..."
+        description="Contact us for all your tours, safaris and hotel reservations"
+      >
+        <div className="flex flex-wrap gap-2">
+          {TRAVEL_TYPES.map((t) => (
+            <span
+              key={t.value}
+              className="flex items-center gap-1.5 text-xs font-mono font-semibold bg-white/20 text-white px-3 py-1.5 rounded-md hover:bg-white/30 transition-colors cursor-default"
+            >
+              <t.icon className="w-3.5 h-3.5" strokeWidth={1.5} />
+              {t.label}
+            </span>
+          ))}
         </div>
-      </div>
+      </PageHero>
 
       {/* Banner ad slot */}
       <div className="bg-muted border-b border-border py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-24 bg-white border-2 border-dashed border-border rounded-xl flex items-center justify-center text-sm text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="h-24 bg-card border-2 border-dashed border-border rounded-lg flex items-center justify-center text-sm text-muted-foreground">
             <Link href="/advertise" className="hover:text-primary transition-colors">
-              📢 Banner Ad Slot — <strong>Contact us to advertise here</strong>
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
             </Link>
           </div>
         </div>
@@ -180,12 +179,13 @@ export default function TravelPage() {
                     key={t.value}
                     type="button"
                     onClick={() => set('travel_type', t.value)}
-                    className={`p-3 rounded-xl border-2 text-xs font-medium transition-all text-center ${
+                    className={`p-3 rounded-xl border-2 text-xs font-medium transition-all text-center flex flex-col items-center gap-1.5 ${
                       form.travel_type === t.value
                         ? 'border-primary bg-primary/5 text-foreground'
                         : 'border-border hover:border-primary/50 text-muted-foreground'
                     }`}
                   >
+                    <t.icon className="w-5 h-5" strokeWidth={1.5} />
                     {t.label}
                   </button>
                 ))}
@@ -237,8 +237,8 @@ export default function TravelPage() {
             </div>
 
             <Button type="submit" disabled={loading} className="w-full bg-primary hover:bg-primary/90 h-12">
-              {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-              {loading ? 'Sending Inquiry...' : '✈️  Send Travel Inquiry'}
+              {loading ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Plane className="w-4 h-4 mr-2" strokeWidth={1.5} />}
+              {loading ? 'Sending Inquiry...' : 'Send Travel Inquiry'}
             </Button>
 
             <p className="text-center text-sm text-muted-foreground">
@@ -274,7 +274,7 @@ export default function TravelPage() {
                   'Local stays along the Kiambu Road corridor',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="text-primary font-bold mt-0.5">✓</span>
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                     {item}
                   </li>
                 ))}

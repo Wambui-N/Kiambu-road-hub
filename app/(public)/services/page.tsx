@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { FolderOpen, ClipboardList, Newspaper, Briefcase, Tag, Plane, Megaphone, AlertTriangle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Our Services — Kiambu Road Explorer',
@@ -8,56 +9,56 @@ export const metadata: Metadata = {
 
 const SERVICES = [
   {
-    icon: '🗂️',
+    icon: FolderOpen,
     title: 'Business Directory',
     description: 'A comprehensive, searchable database of businesses along the Kiambu Road corridor, organized by category and area.',
     href: '/directory',
     cta: 'Browse Directory',
   },
   {
-    icon: '📝',
+    icon: ClipboardList,
     title: 'List Your Business',
     description: 'Submit your business for inclusion in the directory. Free standard listings available for all local businesses.',
     href: '/list-your-business',
     cta: 'Get Listed',
   },
   {
-    icon: '📰',
-    title: 'Lifestyle Journal',
+    icon: Newspaper,
+    title: 'Community Magazine',
     description: 'Editorial content covering health, travel, community news, and business insights from around Kiambu.',
     href: '/journal',
-    cta: 'Read Journal',
+    cta: 'Read Magazine',
   },
   {
-    icon: '💼',
+    icon: Briefcase,
     title: 'Jobs Board',
     description: 'Connect local employers with qualified candidates. Post job openings or find opportunities near you.',
     href: '/jobs',
     cta: 'View Jobs',
   },
   {
-    icon: '🏷️',
+    icon: Tag,
     title: 'Price Guide',
     description: 'Community-sourced price comparisons for groceries, fuel, dining, and everyday services along Kiambu Road.',
     href: '/prices',
     cta: 'View Prices',
   },
   {
-    icon: '✈️',
+    icon: Plane,
     title: 'Travel Bookings',
     description: 'Book hotels, car hire, and curated local experiences through our trusted network of travel partners.',
     href: '/travel',
     cta: 'Plan a Trip',
   },
   {
-    icon: '📢',
+    icon: Megaphone,
     title: 'Advertising',
     description: 'Promote your business to thousands of local residents. Featured listings, sponsored content, and banner placements.',
     href: '/advertise',
     cta: 'Advertise',
   },
   {
-    icon: '🚨',
+    icon: AlertTriangle,
     title: 'Emergency Contacts',
     description: 'A curated list of essential emergency contacts for the Kiambu Road area — hospitals, police, fire, and more.',
     href: '/emergency',
@@ -82,7 +83,7 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.map((service) => (
             <div key={service.title} className="bg-white rounded-2xl border border-border p-6 flex flex-col">
-              <span className="text-3xl block mb-4">{service.icon}</span>
+              <service.icon className="w-8 h-8 text-primary block mb-4" strokeWidth={1.5} />
               <h2 className="font-display font-bold text-foreground mb-2">{service.title}</h2>
               <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
                 {service.description}

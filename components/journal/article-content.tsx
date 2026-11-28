@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Paperclip } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type AnyBlock = Record<string, any>
@@ -212,7 +213,7 @@ function renderBlock(block: AnyBlock, key: React.Key): React.ReactNode {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline my-2"
         >
-          📎 {block.props?.name || 'Download file'}
+          <Paperclip className="w-4 h-4" strokeWidth={1.5} /> {block.props?.name || 'Download file'}
         </a>
       )
     }

@@ -3,10 +3,12 @@
 import { useState } from 'react'
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { Mail, Phone, MapPin, Send } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
@@ -37,16 +39,14 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Get in Touch</p>
-          <h1 className="font-display text-4xl font-bold text-white">Contact Us</h1>
-          <p className="text-white/70 text-sm mt-2">
-            Questions, listings, partnerships, or just a hello — we would love to hear from you.
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.contact}
+        label="Get in Touch"
+        title="Contact Us"
+        description="Questions, listings, partnerships, or just a hello — we would love to hear from you."
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -107,7 +107,7 @@ export default function ContactPage() {
           <div className="lg:col-span-2">
             {submitted ? (
               <div className="bg-white rounded-2xl border border-border p-10 text-center">
-                <div className="text-5xl mb-4">✅</div>
+                <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" strokeWidth={1.5} />
                 <h2 className="font-display text-2xl font-bold text-foreground mb-2">Message Sent!</h2>
                 <p className="text-muted-foreground text-sm mb-6">
                   Thank you for reaching out. We typically respond within 1–2 business days.

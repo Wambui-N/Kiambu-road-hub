@@ -71,7 +71,7 @@ export default function CheckoutPage() {
             We&apos;ll contact you shortly to arrange payment{hasMerchandise ? ' and delivery' : ''}.
           </p>
           <Link href="/journal">
-            <Button className="bg-primary hover:bg-primary/90">Back to Journal</Button>
+            <Button className="bg-primary hover:bg-primary/90">Back to Magazine</Button>
           </Link>
         </motion.div>
       </div>
@@ -84,7 +84,7 @@ export default function CheckoutPage() {
         <div className="text-center max-w-md">
           <h1 className="font-display text-2xl font-bold mb-3">Your cart is empty</h1>
           <Link href="/journal" className="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors">
-            ← Back to Journal
+            ← Back to Magazine
           </Link>
         </div>
       </div>

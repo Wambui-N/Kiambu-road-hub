@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { Megaphone } from 'lucide-react'
 import { buildTrackedUrl } from '@/lib/tracking'
 import type { AdSlot as AdSlotType } from '@/types/database'
 import type { TrackingSurface } from '@/lib/tracking'
@@ -24,8 +25,9 @@ export default function AdSlot({ slot, tier, surface = 'category_ads', className
         href="/advertise"
         className={`flex items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/40 hover:border-primary hover:bg-primary/5 transition-colors group ${sizeClass} ${className}`}
       >
-        <span className="text-muted-foreground group-hover:text-primary transition-colors text-xs font-mono">
-          📢 Advertise here — <strong>Contact us</strong>
+        <span className="text-muted-foreground group-hover:text-primary transition-colors text-xs font-mono flex items-center gap-1.5">
+          <Megaphone className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+          Advertise here — <strong>Contact us</strong>
         </span>
       </Link>
     )

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react'
+import { Minus, Plus, Trash2, ShoppingCart, BookOpen, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/lib/hooks/use-cart'
 
 export default function CartPage() {
@@ -47,7 +47,9 @@ export default function CartPage() {
                   {imageUrl ? (
                     <Image src={imageUrl} alt={item.name} fill className="object-cover" />
                   ) : (
-                    <span className="text-2xl">{item.product_type === 'ebook' ? '📖' : '🛍️'}</span>
+                    item.product_type === 'ebook'
+                      ? <BookOpen className="w-6 h-6 text-primary" strokeWidth={1.5} />
+                      : <ShoppingBag className="w-6 h-6 text-primary" strokeWidth={1.5} />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">

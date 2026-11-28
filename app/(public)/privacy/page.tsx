@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import PageHero from '@/components/shared/page-hero'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -22,15 +23,12 @@ function Bullets({ items }: { items: string[] }) {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-bold text-white">Privacy Policy</h1>
-          <p className="text-white/60 text-sm mt-2 font-mono">
-            Effective Date: {EFFECTIVE_DATE} · Last Updated: {LAST_UPDATED}
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="compact"
+        title="Privacy Policy"
+        description={`Effective Date: ${EFFECTIVE_DATE} · Last Updated: ${LAST_UPDATED}`}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="lg:flex lg:gap-10">
@@ -531,7 +529,7 @@ export default function PrivacyPage() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/" className="text-foreground hover:text-primary">Home</Link></li>
                 <li><Link href="/directory" className="text-foreground hover:text-primary">Directory</Link></li>
-                <li><Link href="/journal" className="text-foreground hover:text-primary">Journal</Link></li>
+                <li><Link href="/journal" className="text-foreground hover:text-primary">Magazine</Link></li>
                 <li><Link href="/terms" className="text-foreground hover:text-primary">Terms &amp; Conditions</Link></li>
                 <li><Link href="/refund-policy" className="text-foreground hover:text-primary">Refund Policy</Link></li>
                 <li><Link href="/contact" className="text-foreground hover:text-primary">Contact Us</Link></li>

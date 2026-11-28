@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import PageHero from '@/components/shared/page-hero'
 
 export const metadata: Metadata = {
   title: 'Refund & Cancellation Policy',
@@ -21,13 +22,8 @@ function Bullets({ items }: { items: string[] }) {
 
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-bold text-white">Refund &amp; Cancellation Policy</h1>
-          <p className="text-white/60 text-sm mt-2 font-mono">Effective Date: {EFFECTIVE_DATE}</p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero size="compact" title="Refund & Cancellation Policy" description={`Effective Date: ${EFFECTIVE_DATE}`} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="lg:flex lg:gap-10">

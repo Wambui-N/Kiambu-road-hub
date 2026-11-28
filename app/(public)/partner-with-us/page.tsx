@@ -8,7 +8,9 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
-import { CheckCircle2, Loader2, MessageCircle, Phone, HeartHandshake } from 'lucide-react'
+import { CheckCircle2, Loader2, MessageCircle, Phone, HeartHandshake, Check } from 'lucide-react'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
 
 const VOLUNTEER_WAYS = [
   'Give financial support to support research, documentation and education',
@@ -125,17 +127,14 @@ function PartnerWithUsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      {/* Hero */}
-      <div className="bg-primary py-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">Make a Difference</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Want to Impact Kiambu Road?</h1>
-          <p className="text-white/80 text-lg leading-relaxed max-w-2xl">
-            Partner with us and make a real difference
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.partner}
+        label="Make a Difference"
+        title="Want to Impact Kiambu Road?"
+        description="Partner with us and make a real difference"
+      />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
 
@@ -167,7 +166,7 @@ function PartnerWithUsContent() {
             <ul className="space-y-2">
               {VOLUNTEER_WAYS.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary font-bold mt-0.5">✓</span>
+                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                   {item}
                 </li>
               ))}
@@ -185,7 +184,7 @@ function PartnerWithUsContent() {
             <ul className="space-y-2">
               {PROJECT_WAYS.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary font-bold mt-0.5">✓</span>
+                  <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2} />
                   {item}
                 </li>
               ))}

@@ -120,7 +120,7 @@ export default function ArticleForm({ sections, initialData }: ArticleFormProps)
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="space-y-1.5">
-          <Label>Journal Section</Label>
+          <Label>Magazine Section</Label>
           <select value={form.section_id} onChange={(e) => setField('section_id', e.target.value)} className={selectClass}>
             <option value="">Select section</option>
             {sections.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}

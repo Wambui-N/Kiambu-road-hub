@@ -11,6 +11,8 @@ import { CheckCircle2, ChevronRight, ChevronLeft, Loader2, ImagePlus, X, ShieldC
 import Image from 'next/image'
 import { CATEGORIES } from '@/data/seed/categories'
 import { createClient } from '@/lib/supabase/client'
+import PageHero from '@/components/shared/page-hero'
+import { HERO_IMAGES } from '@/data/hero-images'
 
 const TOTAL_STEPS = 9
 
@@ -264,18 +266,16 @@ export default function ListYourBusinessPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface">
-      <div className="bg-primary py-10">
-        <div className="max-w-2xl mx-auto px-4 text-center">
-          <h1 className="font-display text-3xl font-bold text-white mb-2">List Your Business for Free</h1>
-          <p className="text-white/75 text-sm">
-            Get discovered by thousands of residents along Kiambu Road in 8 simple steps.
-          </p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      <PageHero
+        size="medium"
+        image={HERO_IMAGES.listYourBusiness}
+        title="List Your Business for Free"
+        description="Get discovered by thousands of residents along Kiambu Road in 8 simple steps."
+      />
 
       <div className="max-w-2xl mx-auto px-4 py-10">
-        <div className="bg-white rounded-2xl border border-border p-6 sm:p-8">
+        <div className="bg-card rounded-lg border border-border p-6 sm:p-8">
           <ProgressBar step={step} />
 
           <AnimatePresence mode="wait">

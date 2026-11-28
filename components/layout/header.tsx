@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Search, Menu, X, ChevronDown, Phone, Siren,
@@ -48,7 +48,11 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [hideTopBar, setHideTopBar] = useState(false)
+  const [topBarHeight, setTopBarHeight] = useState(76)
+  const [headerHeight, setHeaderHeight] = useState(76)
   const lastScrollY = useRef(0)
+  const topBarRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
   const router = useRouter()
 
   useEffect(() => {
@@ -61,6 +65,19 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Measure actual row/header heights so the fixed header can be hidden via
+  // transform (no reflow of the page below it) instead of animating height,
+  // which was fighting the browser's scroll-anchoring and causing a snap-back.
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (topBarRef.current) setTopBarHeight(topBarRef.current.offsetHeight)
+      if (headerRef.current) setHeaderHeight(headerRef.current.offsetHeight)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
@@ -71,78 +88,73 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm">
-      {/* Row 1 — Brand + Actions (hides on scroll down, reappears on scroll up) */}
-      <AnimatePresence initial={false}>
-        {!hideTopBar && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden"
-          >
-            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-              <div className="flex items-center justify-between pt-4 pb-3">
-                {/* Logo */}
-                <Link href="/" className="flex items-center shrink-0">
-                  <Image
-                    src="/KRE logo.png"
-                    alt="Kiambu Road Explorer"
-                    width={1564}
-                    height={578}
-                    priority
-                    className="h-12 sm:h-14 w-auto"
-                  />
-                </Link>
+    <>
+    <motion.header
+      ref={headerRef}
+      initial={false}
+      animate={{ y: hideTopBar ? -topBarHeight : 0 }}
+      transition={{ duration: 0.25, ease: 'easeInOut' }}
+      className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm"
+    >
+      {/* Row 1 — Brand + Actions (translates out of view on scroll down, back on scroll up) */}
+      <div ref={topBarRef} className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="flex items-center justify-between pt-4 pb-3">
+            {/* Logo */}
+            <Link href="/" className="flex items-center shrink-0">
+              <Image
+                src="/KRE logo.png"
+                alt="Kiambu Road Explorer"
+                width={1564}
+                height={578}
+                priority
+                className="h-12 sm:h-14 w-auto"
+              />
+            </Link>
 
-                {/* Right actions */}
-                <div className="flex items-center gap-2">
-                  <Link
-                    href="/emergency"
-                    aria-label="Emergency contacts"
-                    className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-full px-3 py-1.5 transition-colors"
-                  >
-                    <Siren className="w-3.5 h-3.5 shrink-0" />
-                    Emergency
-                  </Link>
+            {/* Right actions */}
+            <div className="flex items-center gap-2">
+              <Link
+                href="/emergency"
+                aria-label="Emergency contacts"
+                className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-full px-3 py-1.5 transition-colors"
+              >
+                <Siren className="w-3.5 h-3.5 shrink-0" />
+                Emergency
+              </Link>
 
-                  <a
-                    href={PHONE_HREF}
-                    aria-label={`Call us at ${PHONE_NUMBER}`}
-                    className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    <Phone className="w-5 h-5 shrink-0" />
-                    {/* <span className="whitespace-nowrap">{PHONE_NUMBER}</span> */}
-                  </a>
+              <a
+                href={PHONE_HREF}
+                aria-label={`Call us at ${PHONE_NUMBER}`}
+                className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Phone className="w-5 h-5 shrink-0" />
+                {/* <span className="whitespace-nowrap">{PHONE_NUMBER}</span> */}
+              </a>
 
-                  <button
-                    onClick={() => setSearchOpen((v) => !v)}
-                    className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
-                    aria-label="Search"
-                  >
-                    <Search className="w-5 h-5" />
-                  </button>
+              <button
+                onClick={() => setSearchOpen((v) => !v)}
+                className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+                aria-label="Search"
+              >
+                <Search className="w-5 h-5" />
+              </button>
 
-                  <Link href="/list-your-business" className="hidden sm:block">
-                    <Button size="sm" className="bg-accent hover:bg-amber-500 text-black font-semibold text-xs px-3">
-                      List Your Business
-                    </Button>
-                  </Link>
+              <Link href="/list-your-business" className="hidden sm:block">
+                <Button size="sm" className="bg-accent hover:bg-amber-500 text-black font-semibold text-xs px-3">
+                  List Your Business
+                </Button>
+              </Link>
 
-                  <button
-                    className="md:hidden p-2 rounded-md hover:bg-muted transition-colors"
-                    onClick={() => setMobileOpen((v) => !v)}
-                    aria-label="Toggle menu"
-                  >
-                    {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                  </button>
-                </div>
-              </div>
+              <button
+                className="md:hidden p-2 rounded-md hover:bg-muted transition-colors"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label="Toggle menu"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      </div>
 
       {/* Row 2 — Primary nav band (desktop only) */}
       <div className="hidden md:block bg-primary">
@@ -224,10 +236,16 @@ export default function Header() {
           </motion.div>
         )}
       </AnimatePresence>
+    </motion.header>
 
-      {/* Mobile nav drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
+    {/* Spacer — reserves the header's (constant) full height since the header itself is now fixed */}
+    <div style={{ height: headerHeight }} />
+
+    {/* Mobile nav drawer — rendered outside the header so its own `fixed` positioning
+        isn't captured by the header's transform (a `transform`-bearing ancestor becomes
+        the containing block for `position: fixed` descendants). */}
+    <AnimatePresence>
+      {mobileOpen && (
           <motion.div
             initial={{ x: '100%', opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
@@ -317,8 +335,8 @@ export default function Header() {
               </div>
             </nav>
           </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+      )}
+    </AnimatePresence>
+    </>
   )
 }

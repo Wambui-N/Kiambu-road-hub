@@ -11,6 +11,7 @@ import FeaturedListingBanner from '@/components/directory/featured-listing-banne
 import AdSlot from '@/components/ads/ad-slot'
 import PageHero from '@/components/shared/page-hero'
 import { HERO_IMAGES } from '@/data/hero-images'
+import { filterLiveAdSlots } from '@/lib/ad-slots'
 import { breadcrumbJsonLd, collectionPageJsonLd, buildCanonical } from '@/lib/seo'
 import type { Business, Category, Subcategory, AdSlot as AdSlotType, Tag } from '@/types/database'
 
@@ -148,13 +149,12 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   let adSlots: AdSlotType[] = []
   try {
     const supabase = await createClient()
-    const { data } = await supabase
-      .from('ad_slots')
-      .select('*, advertiser:businesses(id, name, slug)')
-      .or(`page.eq.directory/${categorySlug},page.eq.global`)
-      .eq('active', true)
-      .order('tier')
-      .order('position')
+    const { data } = await filterLiveAdSlots(
+      supabase
+        .from('ad_slots')
+        .select('*, advertiser:businesses(id, name, slug)')
+        .or(`page.eq.directory/${categorySlug},page.eq.global`),
+    ).order('tier').order('position')
     adSlots = data ?? []
   } catch { /* silently fall through to placeholders */ }
 

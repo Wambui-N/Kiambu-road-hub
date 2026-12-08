@@ -5,6 +5,7 @@ import AdSlot from '@/components/ads/ad-slot'
 import ForumSection from '@/components/forum/forum-section'
 import PageHero from '@/components/shared/page-hero'
 import { HERO_IMAGES } from '@/data/hero-images'
+import { filterLiveAdSlots } from '@/lib/ad-slots'
 import { breadcrumbJsonLd, buildCanonical } from '@/lib/seo'
 import type { AdSlot as AdSlotType, ForumPost } from '@/types/database'
 
@@ -24,13 +25,12 @@ async function getData() {
   const supabase = await createClient()
 
   const [{ data: adSlots }, { data: posts }, { data: { user } }] = await Promise.all([
-    supabase
-      .from('ad_slots')
-      .select('*, advertiser:businesses(id, name, slug)')
-      .or('page.eq.ask-kiambu-road,page.eq.global')
-      .eq('active', true)
-      .order('tier')
-      .order('position'),
+    filterLiveAdSlots(
+      supabase
+        .from('ad_slots')
+        .select('*, advertiser:businesses(id, name, slug)')
+        .or('page.eq.ask-kiambu-road,page.eq.global'),
+    ).order('tier').order('position'),
     supabase
       .from('forum_posts')
       .select('*')

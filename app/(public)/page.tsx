@@ -8,6 +8,7 @@ import FeaturedBusinesses from '@/components/home/featured-businesses'
 import CurrentFeatures from '@/components/home/current-features'
 import HomeAdsSection from '@/components/ads/home-ads-section'
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo'
+import { filterLiveAdSlots } from '@/lib/ad-slots'
 import type { Area, Business, Category, AdSlot as AdSlotType } from '@/types/database'
 
 export const revalidate = 3600
@@ -86,12 +87,12 @@ async function getAreas(): Promise<Area[]> {
 async function getHomeAdSlots(): Promise<AdSlotType[]> {
   try {
     const supabase = await createClient()
-    const { data } = await supabase
-      .from('ad_slots')
-      .select('*, advertiser:businesses(id, name, slug)')
-      .in('page', ['home', 'home-hero', 'home-leaderboard', 'home-side-1', 'home-side-2', 'global'])
-      .eq('active', true)
-      .order('position')
+    const { data } = await filterLiveAdSlots(
+      supabase
+        .from('ad_slots')
+        .select('*, advertiser:businesses(id, name, slug)')
+        .in('page', ['home', 'home-hero', 'home-leaderboard', 'home-side-1', 'home-side-2', 'global']),
+    ).order('position')
     return data ?? []
   } catch {
     return []

@@ -21,7 +21,7 @@ export const HERO_IMAGES = {
   magazine: { src: unsplash('1456513080510-7bf3a84b82f8'), alt: 'An open book and reading material' },
   magazineSection: { src: unsplash('1532012197267-da84d127e765'), alt: 'Lifestyle and magazine reading' },
   travel: { src: unsplash('1469854523086-cc02fe5d8800'), alt: 'A scenic travel landscape' },
-  jobs: { src: unsplash('1521737604893-d14cc237f11d'), alt: 'A team working together in an office' },
+  jobs: { src: unsplash('1531482615713-2afd69097998'), alt: 'A team of colleagues working together in an office' },
   talentSearch: { src: unsplash('1521737711867-e3b97375f902'), alt: 'Professionals in a work setting' },
   prices: { src: unsplash('1542838132-92c53300491e'), alt: 'Groceries and everyday goods' },
   events: { src: unsplash('1511795409834-ef04bbd61622'), alt: 'A community event gathering' },
@@ -33,5 +33,5 @@ export const HERO_IMAGES = {
   partner: { src: unsplash('1556741533-411cf82e4e2d'), alt: 'A handshake between partners' },
   otherServices: { src: unsplash('1504328345606-18bbc8c9d7d1'), alt: 'Tools and workshop equipment' },
   listYourBusiness: { src: unsplash('1556740758-90de374c12ad'), alt: 'A small local shopfront' },
-  contact: { src: unsplash('1423666639041-f56000c27a9a'), alt: 'A desk and phone, ready to connect' },
+  contact: { src: 'https://images.pexels.com/photos/7432872/pexels-photo-7432872.jpeg', alt: 'A person reaching out on their phone, ready to connect' },
 } as const satisfies Record<string, HeroImage>

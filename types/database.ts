@@ -214,6 +214,8 @@ export interface AdSlot {
   ad_image_path: string | null
   ad_link_url: string | null
   active: boolean
+  starts_at: string | null
+  ends_at: string | null
   created_at: string
   advertiser?: Business
 }

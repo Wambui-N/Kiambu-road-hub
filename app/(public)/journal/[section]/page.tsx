@@ -11,7 +11,7 @@ import RetreatPackagesGrid from '@/components/journal/retreat-packages-grid'
 import CommunityProgrammesGrid from '@/components/journal/community-programmes-grid'
 import StoreProductsGrid from '@/components/journal/store-products-grid'
 import PageHero from '@/components/shared/page-hero'
-import { HERO_IMAGES } from '@/data/hero-images'
+import { MAGAZINE_SECTION_IMAGES } from '@/data/hero-images'
 
 // Slugs that render a dedicated feature template instead of the generic
 // article grid below. Everything else (including the restored Dear Doctor,
@@ -170,7 +170,7 @@ export default async function JournalSectionPage({ params }: Props) {
       ) : (
         <PageHero
           size="medium"
-          image={HERO_IMAGES.magazineSection}
+          image={MAGAZINE_SECTION_IMAGES[sectionSlug] ?? null}
           label="Magazine"
           title={section.name}
           description={section.tagline}

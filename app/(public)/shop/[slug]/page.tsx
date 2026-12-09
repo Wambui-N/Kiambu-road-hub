@@ -42,7 +42,7 @@ export default async function ShopItemPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-brand-surface">
       <div className="py-8" style={{ backgroundColor: SHOP_COLOR + '15' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <nav className="text-xs text-muted-foreground flex items-center gap-1.5 font-mono">
             <Link href="/" className="hover:text-foreground">Home</Link>
             <span>/</span>
@@ -53,7 +53,7 @@ export default async function ShopItemPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-10">
         <StoreProductDetail product={product} sectionColor={SHOP_COLOR} />
       </div>
     </div>

@@ -43,7 +43,7 @@ const stats: StatItem[] = [
 export default function StatsBar() {
   return (
     <section className="bg-brand-surface-dark py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

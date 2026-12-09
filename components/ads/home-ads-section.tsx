@@ -74,7 +74,7 @@ interface HomeAdsSectionProps {
 export default function HomeAdsSection({ leaderboard, sideLeft, sideRight }: HomeAdsSectionProps) {
   return (
     <section className="bg-muted/20 border-y border-border py-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Section label */}
         <div className="flex items-center justify-between mb-4">
           <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">

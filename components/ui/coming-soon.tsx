@@ -22,7 +22,7 @@ export default function ComingSoon({
     <div className="min-h-screen bg-brand-surface flex flex-col">
       {/* Header bar */}
       <div className="bg-primary py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <p className="text-white/60 font-mono text-xs uppercase tracking-widest mb-2">Coming Soon</p>
           <h1 className="font-display text-3xl font-bold text-white">{title}</h1>
           <p className="text-white/70 text-sm mt-2">{description}</p>

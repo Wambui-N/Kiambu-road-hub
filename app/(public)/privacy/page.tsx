@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         description={`Effective Date: ${EFFECTIVE_DATE} · Last Updated: ${LAST_UPDATED}`}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14">
         <div className="lg:flex lg:gap-10">
           <div className="lg:flex-1 space-y-6">
 

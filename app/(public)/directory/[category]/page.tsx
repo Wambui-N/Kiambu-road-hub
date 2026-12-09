@@ -207,7 +207,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8">
         {/* Emergency Help banner — Medical Services only */}
         {categorySlug === 'medical-services' && (
           <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">

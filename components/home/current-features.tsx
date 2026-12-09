@@ -46,7 +46,7 @@ export default async function CurrentFeatures() {
 
   return (
     <section className="py-16 bg-brand-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="text-center mb-10">
           <h2 className="font-display text-3xl font-bold text-foreground">Current Features</h2>
           <p className="text-muted-foreground mt-2">A look at what&rsquo;s on the pages this month</p>

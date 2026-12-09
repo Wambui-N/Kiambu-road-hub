@@ -70,7 +70,7 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-brand-surface">
       <div className="bg-primary py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <p className="text-accent font-mono text-xs uppercase tracking-widest mb-2">What We Offer</p>
           <h1 className="font-display text-4xl font-bold text-white">Our Services</h1>
           <p className="text-white/70 text-sm mt-2">
@@ -79,7 +79,7 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES.map((service) => (
             <div key={service.title} className="bg-white rounded-2xl border border-border p-6 flex flex-col">

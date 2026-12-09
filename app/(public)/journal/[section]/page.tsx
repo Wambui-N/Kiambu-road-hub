@@ -137,7 +137,7 @@ export default async function JournalSectionPage({ params }: Props) {
     <div className="min-h-screen bg-brand-surface">
       {sectionSlug === 'health-digest' ? (
         <section className="py-14" style={{ backgroundColor: sectionColor }}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <nav className="flex items-center gap-1.5 font-mono text-xs text-white/70 mb-4">
               <Link href="/" className="hover:text-white">Home</Link>
               <span>/</span>
@@ -168,7 +168,7 @@ export default async function JournalSectionPage({ params }: Props) {
 
       {/* Large banner ad slot */}
       <div className="bg-muted border-b border-border py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="h-24 bg-white border-2 border-dashed border-border rounded-xl flex items-center justify-center text-sm text-muted-foreground">
             <Link href="/advertise" className="hover:text-primary transition-colors flex items-center justify-center gap-2">
               <Megaphone className="w-4 h-4" strokeWidth={1.5} />
@@ -178,7 +178,7 @@ export default async function JournalSectionPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10">
         <div>
             {sectionSlug === 'this-n-that' && (
               <div className="rounded-2xl p-6 mb-8 bg-white border border-border">

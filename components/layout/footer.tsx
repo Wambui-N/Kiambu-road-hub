@@ -14,7 +14,7 @@ export default function Footer() {
 
       {/* Newsletter bar */}
       <div className="bg-primary py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <h3 className="font-display text-xl font-semibold text-white">
@@ -31,7 +31,7 @@ export default function Footer() {
 
       {/* Facebook community CTA band */}
       <div className="bg-[#1877F2]/10 border-t border-[#1877F2]/20 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-[#1877F2]/20 flex items-center justify-center shrink-0">
               <Users className="w-5 h-5 text-[#1877F2]" />
@@ -67,7 +67,7 @@ export default function Footer() {
       </div>
 
       {/* Main footer columns */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Brand col */}
           <div className="col-span-2 md:col-span-1">

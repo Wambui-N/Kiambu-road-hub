@@ -212,7 +212,7 @@ export default function Header() {
             transition={{ duration: 0.2 }}
             className="border-t border-border overflow-hidden"
           >
-            <form onSubmit={handleSearch} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <form onSubmit={handleSearch} className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3">
               <div className="flex gap-2">
                 <Input
                   autoFocus

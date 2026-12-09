@@ -129,7 +129,7 @@ export default async function PricesPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
         {!hasData && !params.category && !params.q ? (
           <div className="text-center py-20">
             <Tag className="w-14 h-14 text-primary mx-auto mb-5" strokeWidth={1.5} />

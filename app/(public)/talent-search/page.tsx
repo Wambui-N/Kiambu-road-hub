@@ -90,7 +90,7 @@ export default function TalentSearchPage() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
         <div className="lg:flex lg:gap-10">
           <div className="lg:flex-1">
             <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-border p-6 sm:p-8 space-y-5">

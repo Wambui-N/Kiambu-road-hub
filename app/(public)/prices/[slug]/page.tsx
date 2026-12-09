@@ -119,7 +119,7 @@ export default async function ProductPricePage({ params }: Props) {
       )}
       <Script id="price-item-breadcrumb-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <div className="bg-primary py-12">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
           <Link href="/prices" className="inline-flex items-center gap-1.5 text-white/70 hover:text-white text-xs font-mono mb-4 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Price Comparison
           </Link>
@@ -131,7 +131,7 @@ export default async function ProductPricePage({ params }: Props) {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-12">
         {rows.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-2xl border border-border">
             <Tag className="w-10 h-10 text-primary mx-auto mb-3" strokeWidth={1.5} />

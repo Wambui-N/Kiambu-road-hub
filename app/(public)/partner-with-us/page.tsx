@@ -148,7 +148,7 @@ function PartnerWithUsContent() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 py-14 space-y-14">
 
         {/* Intro */}
         <section className="prose max-w-none space-y-4">

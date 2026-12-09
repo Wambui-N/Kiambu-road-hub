@@ -33,7 +33,7 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen bg-brand-surface">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 py-10">
         <h1 className="font-display text-2xl font-bold mb-6">Your Cart</h1>
 
         <div className="bg-white rounded-2xl border border-border divide-y divide-border mb-6">

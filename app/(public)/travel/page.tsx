@@ -143,7 +143,7 @@ export default function TravelPage() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
 
           {/* Left column — Travel Inquiry form */}

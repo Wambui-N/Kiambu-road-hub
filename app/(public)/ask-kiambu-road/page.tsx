@@ -72,11 +72,11 @@ export default async function AskKiambuRoadPage() {
       />
 
       {/* Ad section */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-6">
         <AdSlot slot={leaderboard} tier="primary" className="w-full" />
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pb-16">
         <div className="bg-white rounded-2xl border border-border p-6 mb-8">
           <p className="text-foreground leading-relaxed mb-4">
             Ask Kiambu Road is a community forum. Information and opinions are provided by users and may not be

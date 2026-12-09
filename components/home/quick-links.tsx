@@ -39,7 +39,7 @@ export default function QuickLinks() {
 
   return (
     <div className="bg-white border-b border-border py-3">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex justify-center gap-4 overflow-x-auto pb-1 scrollbar-hide">
           {QUICK_LINKS.map((link) => (
             <a

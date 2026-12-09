@@ -10,7 +10,7 @@ import BusinessCard from '@/components/directory/business-card'
 import FeaturedListingBanner from '@/components/directory/featured-listing-banner'
 import AdSlot from '@/components/ads/ad-slot'
 import PageHero from '@/components/shared/page-hero'
-import { HERO_IMAGES } from '@/data/hero-images'
+import { HERO_IMAGES, CATEGORY_IMAGES } from '@/data/hero-images'
 import { filterLiveAdSlots } from '@/lib/ad-slots'
 import { breadcrumbJsonLd, collectionPageJsonLd, buildCanonical } from '@/lib/seo'
 import type { Business, Category, Subcategory, AdSlot as AdSlotType, Tag } from '@/types/database'
@@ -189,12 +189,23 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <div className="min-h-screen bg-brand-surface">
       <PageHero
         size="medium"
-        image={HERO_IMAGES.category}
+        image={CATEGORY_IMAGES[categorySlug] ?? HERO_IMAGES.category}
         label="Directory"
         title={categoryData.name}
         description={categoryData.description ?? undefined}
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Directory', href: '/directory' }]}
       />
+
+      {/* Banner ad slot */}
+      <div className="bg-muted border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="h-24 bg-card border-2 border-dashed border-border rounded-lg flex items-center justify-center text-sm text-muted-foreground">
+            <Link href="/advertise" className="hover:text-primary transition-colors">
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
+            </Link>
+          </div>
+        </div>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Emergency Help banner — Medical Services only */}

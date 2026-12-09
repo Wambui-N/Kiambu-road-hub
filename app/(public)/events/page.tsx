@@ -25,6 +25,17 @@ export default function EventsPage() {
         </Link>
       </PageHero>
 
+      {/* Banner ad slot */}
+      <div className="bg-muted border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="h-24 bg-card border-2 border-dashed border-border rounded-lg flex items-center justify-center text-sm text-muted-foreground">
+            <Link href="/advertise" className="hover:text-primary transition-colors">
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10">
         <h2 className="font-display text-xl font-medium mb-6">Upcoming Events</h2>
         <EventsList />

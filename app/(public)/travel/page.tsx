@@ -123,7 +123,7 @@ export default function TravelPage() {
           {TRAVEL_TYPES.map((t) => (
             <span
               key={t.value}
-              className="flex items-center gap-1.5 text-xs font-mono font-semibold bg-white/20 text-white px-3 py-1.5 rounded-md hover:bg-white/30 transition-colors cursor-default"
+              className="flex items-center gap-1.5 text-xs font-mono font-semibold bg-black/50 backdrop-blur-sm border border-white/25 text-white px-3 py-1.5 rounded-md hover:bg-black/65 transition-colors cursor-default shadow-sm"
             >
               <t.icon className="w-3.5 h-3.5" strokeWidth={1.5} />
               {t.label}

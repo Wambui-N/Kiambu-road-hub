@@ -7,6 +7,7 @@ import AgencyServiceDetail from '@/components/journal/agency-service-detail'
 import RetreatPackageDetail from '@/components/journal/retreat-package-detail'
 import CommunityProgrammeDetail from '@/components/journal/community-programme-detail'
 import StoreProductDetail from '@/components/journal/store-product-detail'
+import PageHero from '@/components/shared/page-hero'
 import type { AgencyService, RetreatPackage, CommunityProgramme, StoreProduct } from '@/types/database'
 
 interface Props {
@@ -21,7 +22,7 @@ async function getItem(sectionSlug: string, itemSlug: string) {
       const { data } = await supabase.from('agency_services').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'agency_service' as const, data: data as AgencyService } : null
     }
-    case 'kiambu-here-n-there': {
+    case 'home-beyond': {
       const { data } = await supabase.from('retreat_packages').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'retreat_package' as const, data: data as RetreatPackage } : null
     }
@@ -61,17 +62,24 @@ export default async function JournalItemPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-brand-surface">
-      <div className="py-8" style={{ backgroundColor: sectionColor + '15' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="text-xs text-muted-foreground flex items-center gap-1.5 font-mono">
-            <Link href="/" className="hover:text-foreground">Home</Link>
-            <span>/</span>
-            <Link href="/journal" className="hover:text-foreground">Magazine</Link>
-            <span>/</span>
-            <Link href={`/journal/${sectionSlug}`} className="hover:text-foreground">{section.name}</Link>
-            <span>/</span>
-            <span className="text-foreground">{result.data.name}</span>
-          </nav>
+      <PageHero
+        size="compact"
+        title={result.data.name}
+        breadcrumb={[
+          { label: 'Home', href: '/' },
+          { label: 'Magazine', href: '/journal' },
+          { label: section.name, href: `/journal/${sectionSlug}` },
+        ]}
+      />
+
+      {/* Banner ad slot */}
+      <div className="bg-muted border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="h-24 bg-card border-2 border-dashed border-border rounded-lg flex items-center justify-center text-sm text-muted-foreground">
+            <Link href="/advertise" className="hover:text-primary transition-colors">
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
+            </Link>
+          </div>
         </div>
       </div>
 

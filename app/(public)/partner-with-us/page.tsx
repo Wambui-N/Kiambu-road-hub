@@ -1,6 +1,7 @@
 'use client'
 
 import { Suspense, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Input } from '@/components/ui/input'
@@ -135,6 +136,17 @@ function PartnerWithUsContent() {
         title="Want to Impact Kiambu Road?"
         description="Partner with us and make a real difference"
       />
+
+      {/* Banner ad slot */}
+      <div className="bg-muted border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="h-24 bg-card border-2 border-dashed border-border rounded-lg flex items-center justify-center text-sm text-muted-foreground">
+            <Link href="/advertise" className="hover:text-primary transition-colors">
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
+            </Link>
+          </div>
+        </div>
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
 

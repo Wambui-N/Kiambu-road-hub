@@ -18,7 +18,7 @@ import { MAGAZINE_SECTION_IMAGES } from '@/data/hero-images'
 // which is a plain section with no articles yet) falls through unchanged.
 const FUNCTIONAL_SLUGS = new Set([
   'business-notes',
-  'kiambu-here-n-there',
+  'home-beyond',
   'business-opportunities',
   'e-books',
 ])
@@ -135,18 +135,6 @@ export default async function JournalSectionPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-brand-surface">
-      {/* Large banner ad slot */}
-      <div className="bg-muted border-b border-border py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-24 bg-white border-2 border-dashed border-border rounded-xl flex items-center justify-center text-sm text-muted-foreground">
-            <Link href="/advertise" className="hover:text-primary transition-colors flex items-center justify-center gap-2">
-              <Megaphone className="w-4 h-4" strokeWidth={1.5} />
-              Banner Ad Slot — <strong>Contact us to advertise here</strong>
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {sectionSlug === 'health-digest' ? (
         <section className="py-14" style={{ backgroundColor: sectionColor }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -178,6 +166,18 @@ export default async function JournalSectionPage({ params }: Props) {
         />
       )}
 
+      {/* Large banner ad slot */}
+      <div className="bg-muted border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="h-24 bg-white border-2 border-dashed border-border rounded-xl flex items-center justify-center text-sm text-muted-foreground">
+            <Link href="/advertise" className="hover:text-primary transition-colors flex items-center justify-center gap-2">
+              <Megaphone className="w-4 h-4" strokeWidth={1.5} />
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div>
             {sectionSlug === 'this-n-that' && (
@@ -192,7 +192,7 @@ export default async function JournalSectionPage({ params }: Props) {
             )}
             {sectionSlug === 'business-notes' ? (
               <AgencyServicesGrid sectionColor={sectionColor} />
-            ) : sectionSlug === 'kiambu-here-n-there' ? (
+            ) : sectionSlug === 'home-beyond' ? (
               <RetreatPackagesGrid sectionColor={sectionColor} />
             ) : sectionSlug === 'business-opportunities' ? (
               <CommunityProgrammesGrid sectionColor={sectionColor} />

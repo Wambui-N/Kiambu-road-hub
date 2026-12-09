@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { HelpCircle, Lightbulb, Loader2, Send, MessageCircleQuestion } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -24,6 +25,8 @@ export default function ForumSection({ initialPosts, isSignedIn }: ForumSectionP
   const [submitting, setSubmitting] = useState(false)
   const [loadingMore, setLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(initialPosts.length >= 20)
+  const [sort, setSort] = useState<'new' | 'top'>('new')
+  const [sortLoading, setSortLoading] = useState(false)
 
   const openComposer = (type: ForumPostType) => {
     if (!isSignedIn) {
@@ -74,7 +77,11 @@ export default function ForumSection({ initialPosts, isSignedIn }: ForumSectionP
     setLoadingMore(true)
     try {
       const last = posts[posts.length - 1]
-      const res = await fetch(`/api/forum/posts?before=${encodeURIComponent(last.created_at)}`)
+      const cursor =
+        sort === 'top'
+          ? `sort=top&beforeUpvotes=${encodeURIComponent(last.upvote_count)}&beforeCreatedAt=${encodeURIComponent(last.created_at)}`
+          : `before=${encodeURIComponent(last.created_at)}`
+      const res = await fetch(`/api/forum/posts?${cursor}`)
       const data = await res.json()
       const newPosts: ForumPost[] = data.posts ?? []
       setPosts((prev) => [...prev, ...newPosts])
@@ -83,6 +90,23 @@ export default function ForumSection({ initialPosts, isSignedIn }: ForumSectionP
       toast.error('Could not load more posts.')
     } finally {
       setLoadingMore(false)
+    }
+  }
+
+  const changeSort = async (next: 'new' | 'top') => {
+    if (next === sort) return
+    setSort(next)
+    setSortLoading(true)
+    try {
+      const res = await fetch(`/api/forum/posts?sort=${next}`)
+      const data = await res.json()
+      const newPosts: ForumPost[] = data.posts ?? []
+      setPosts(newPosts)
+      setHasMore(newPosts.length >= 20)
+    } catch {
+      toast.error('Could not load posts.')
+    } finally {
+      setSortLoading(false)
     }
   }
 
@@ -186,12 +210,35 @@ export default function ForumSection({ initialPosts, isSignedIn }: ForumSectionP
 
       {/* Feed */}
       <div className="space-y-4">
-        <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
-          <MessageCircleQuestion className="w-5 h-5 text-primary" />
-          Community questions & advice
-        </h3>
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
+            <MessageCircleQuestion className="w-5 h-5 text-primary" />
+            Community questions & advice
+          </h3>
 
-        {posts.length === 0 ? (
+          <div className="flex items-center gap-1 bg-muted rounded-full p-1">
+            {(['new', 'top'] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => changeSort(option)}
+                disabled={sortLoading}
+                className={cn(
+                  'px-4 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wide transition-colors disabled:opacity-60',
+                  sort === option ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {sortLoading ? (
+          <div className="text-center py-10">
+            <Loader2 className="w-5 h-5 animate-spin text-primary mx-auto" />
+          </div>
+        ) : posts.length === 0 ? (
           <div className="bg-white border border-dashed border-border rounded-2xl p-10 text-center">
             <p className="text-sm text-muted-foreground">
               No posts yet — be the first to post.

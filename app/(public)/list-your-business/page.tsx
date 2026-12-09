@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { CheckCircle2, ChevronRight, ChevronLeft, Loader2, ImagePlus, X, ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { CATEGORIES } from '@/data/seed/categories'
 import { createClient } from '@/lib/supabase/client'
 import PageHero from '@/components/shared/page-hero'
@@ -273,6 +274,17 @@ export default function ListYourBusinessPage() {
         title="List Your Business for Free"
         description="Get discovered by thousands of residents along Kiambu Road in 8 simple steps."
       />
+
+      {/* Banner ad slot */}
+      <div className="bg-muted border-b border-border py-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="h-24 bg-card border-2 border-dashed border-border rounded-lg flex items-center justify-center text-sm text-muted-foreground">
+            <Link href="/advertise" className="hover:text-primary transition-colors">
+              Banner Ad Slot — <strong>Contact us to advertise here</strong>
+            </Link>
+          </div>
+        </div>
+      </div>
 
       <div className="max-w-2xl mx-auto px-4 py-10">
         <div className="bg-card rounded-lg border border-border p-6 sm:p-8">

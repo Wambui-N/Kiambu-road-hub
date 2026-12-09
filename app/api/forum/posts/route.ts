@@ -6,17 +6,29 @@ const PAGE_SIZE = 20
 
 export async function GET(req: NextRequest) {
   try {
+    const sort = req.nextUrl.searchParams.get('sort') === 'top' ? 'top' : 'new'
     const before = req.nextUrl.searchParams.get('before')
+    const beforeUpvotes = req.nextUrl.searchParams.get('beforeUpvotes')
+    const beforeCreatedAt = req.nextUrl.searchParams.get('beforeCreatedAt')
     const supabase = await createClient()
 
     let query = supabase
       .from('forum_posts')
       .select('*')
       .eq('status', 'published')
-      .order('created_at', { ascending: false })
       .limit(PAGE_SIZE)
 
-    if (before) query = query.lt('created_at', before)
+    if (sort === 'top') {
+      query = query.order('upvote_count', { ascending: false }).order('created_at', { ascending: false })
+      if (beforeUpvotes != null && beforeCreatedAt) {
+        query = query.or(
+          `upvote_count.lt.${beforeUpvotes},and(upvote_count.eq.${beforeUpvotes},created_at.lt.${beforeCreatedAt})`
+        )
+      }
+    } else {
+      query = query.order('created_at', { ascending: false })
+      if (before) query = query.lt('created_at', before)
+    }
 
     const { data, error } = await query
     if (error) throw error

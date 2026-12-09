@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Tent } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import type { RetreatPackage } from '@/types/database'
 
@@ -31,18 +30,7 @@ export default async function RetreatPackagesGrid({ sectionColor }: { sectionCol
   )
 
   if (packages.length === 0) {
-    return (
-      <>
-        {intro}
-        <div className="text-center py-20">
-          <Tent className="w-14 h-14 text-primary mx-auto mb-5" strokeWidth={1.5} />
-          <h2 className="font-display text-2xl font-semibold mb-3">Retreats coming soon</h2>
-          <p className="text-muted-foreground text-sm max-w-md mx-auto">
-            We are curating retreat packages around Kiambu Road. Check back shortly.
-          </p>
-        </div>
-      </>
-    )
+    return intro
   }
 
   return (
@@ -59,7 +47,7 @@ export default async function RetreatPackagesGrid({ sectionColor }: { sectionCol
           return (
             <Link
               key={pkg.id}
-              href={`/journal/kiambu-here-n-there/${pkg.slug}`}
+              href={`/journal/home-beyond/${pkg.slug}`}
               className="group bg-white rounded-2xl border border-border overflow-hidden hover:border-primary hover:shadow-md transition-all flex flex-col"
             >
               {imageUrl && (

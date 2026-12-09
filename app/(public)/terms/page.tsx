@@ -57,7 +57,7 @@ const TERMS = [
   },
   {
     heading: 'Job Listings',
-    body: 'Job listings on our Jobs Board are provided by third parties. Kiambu Road Explorer does not guarantee the availability of any position, the accuracy of job descriptions, or the behaviour of hiring organisations.',
+    body: 'Job listings on our Jobs Board are provided by third parties. Kiambu Road Explorer does not guarantee the availability of any position, the accuracy of job descriptions, or the behaviour of hiring organisations. Job seekers should do their due diligence: Kiambu Road Explorer shares job opportunities as a service to our readers but does not guarantee the authenticity, suitability or terms of any vacancy or employer. Job seekers should independently verify employers, job offers and any requests for payments or personal information before proceeding. Explorer does not accept responsibility for losses, disputes or other consequences arising from applications or employment arrangements made through opportunities featured on this site.',
   },
   {
     heading: 'Travel & Bookings',

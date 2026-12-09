@@ -55,12 +55,32 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/journal/destination-beyond',
-        destination: '/journal/kiambu-here-n-there',
+        destination: '/journal/home-beyond',
         permanent: true,
       },
       {
         source: '/journal/destination-review',
-        destination: '/journal/kiambu-here-n-there',
+        destination: '/journal/home-beyond',
+        permanent: true,
+      },
+      {
+        source: '/journal/kiambu-here-n-there',
+        destination: '/journal/home-beyond',
+        permanent: true,
+      },
+      {
+        source: '/journal/kiambu-here-n-there/:path*',
+        destination: '/journal/home-beyond/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal/inspiration',
+        destination: '/journal/reflections',
+        permanent: true,
+      },
+      {
+        source: '/journal/inspiration/:path*',
+        destination: '/journal/reflections/:path*',
         permanent: true,
       },
     ]

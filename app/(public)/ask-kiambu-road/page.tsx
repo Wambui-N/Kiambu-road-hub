@@ -63,11 +63,6 @@ export default async function AskKiambuRoadPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Ad section */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <AdSlot slot={leaderboard} tier="primary" className="w-full" />
-      </div>
-
       <PageHero
         size="medium"
         image={HERO_IMAGES.askKiambuRoad}
@@ -76,21 +71,15 @@ export default async function AskKiambuRoadPage() {
         description="Platform for information exchange – ask questions, share advice or useful tips"
       />
 
+      {/* Ad section */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <AdSlot slot={leaderboard} tier="primary" className="w-full" />
+      </div>
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="bg-white rounded-2xl border border-border p-6 mb-8">
           <p className="text-foreground leading-relaxed mb-4">
-            Ask Kiambu Road is a community platform where residents, visitors, business owners and anyone familiar with
-            the area can ask questions, share experiences, and exchange useful information.
-          </p>
-
-          <ul className="space-y-1.5 mb-4">
-            <li className="text-sm text-muted-foreground"><strong className="text-foreground">Ask</strong> – Have any questions? Put it to the community</li>
-            <li className="text-sm text-muted-foreground"><strong className="text-foreground">Discover</strong> – Find recommendations, ideas and local insights.</li>
-            <li className="text-sm text-muted-foreground"><strong className="text-foreground">Share</strong> – Have useful information, experience, or advice? Share it.</li>
-          </ul>
-
-          <p className="text-xs text-muted-foreground italic leading-relaxed">
-            NB: Ask Kiambu Road is a community forum. Information and opinions are provided by users and may not be
+            Ask Kiambu Road is a community forum. Information and opinions are provided by users and may not be
             verified. Please be respectful, protect personal information and verify important information independently.
             Use of this service assumes acceptance of the{' '}
             <Link href="/terms" className="text-primary hover:underline not-italic">terms and conditions</Link>.

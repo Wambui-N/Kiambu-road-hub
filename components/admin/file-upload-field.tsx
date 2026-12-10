@@ -85,7 +85,7 @@ export default function FileUploadField({
         <div className="flex items-center gap-3 border border-border rounded-lg p-3">
           {previewUrl ? (
             <div className="relative w-16 h-16 rounded-md overflow-hidden bg-muted shrink-0">
-              <Image src={previewUrl} alt="Preview" fill className="object-cover" />
+              <Image src={previewUrl} alt="Preview" fill sizes="64px" className="object-cover" />
             </div>
           ) : (
             <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center shrink-0">

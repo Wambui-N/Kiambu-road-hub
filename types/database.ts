@@ -416,6 +416,43 @@ export interface RetreatInquiry {
   package?: Pick<RetreatPackage, 'id' | 'name' | 'slug'>
 }
 
+export interface HotelListing {
+  id: string
+  name: string
+  slug: string
+  description: string | null
+  rate_note: string | null
+  location_note: string | null
+  status: ContentStatus
+  sort_order: number
+  created_at: string
+  updated_at: string
+}
+
+export interface HotelListingImage {
+  id: string
+  hotel_listing_id: string
+  image_path: string
+  alt_text: string | null
+  sort_order: number
+  created_at: string
+}
+
+export interface HotelReservationInquiry {
+  id: string
+  hotel_listing_id: string | null
+  name: string
+  email: string
+  phone: string
+  check_in: string | null
+  check_out: string | null
+  guests_count: number | null
+  message: string | null
+  status: InquiryStatus
+  created_at: string
+  hotel?: Pick<HotelListing, 'id' | 'name' | 'slug'>
+}
+
 export interface CommunityProgramme {
   id: string
   name: string

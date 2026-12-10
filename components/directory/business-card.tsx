@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
 import { Phone, MessageCircle, MapPin, Star, Globe, BadgeCheck, Crown } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { getWhatsAppUrl, getImageUrl, truncateWords } from '@/lib/utils'
@@ -38,10 +35,8 @@ export default function BusinessCard({ business, variant = 'default' }: Business
     : null
 
   return (
-    <motion.div
-      whileHover={{ y: -4, boxShadow: '0 12px 40px rgba(27,107,58,0.15)' }}
-      transition={{ duration: 0.2 }}
-      className="group bg-white rounded-2xl border border-border overflow-hidden flex flex-col"
+    <div
+      className="group bg-white rounded-2xl border border-border overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(27,107,58,0.15)]"
     >
       {/* Image */}
       <div className="relative h-44 bg-muted overflow-hidden shrink-0">
@@ -172,6 +167,6 @@ export default function BusinessCard({ business, variant = 'default' }: Business
           </Link>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }

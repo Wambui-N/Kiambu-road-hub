@@ -35,7 +35,7 @@ export default function StoreProductDetail({ product, sectionColor }: { product:
       <div className="bg-white rounded-2xl border border-border overflow-hidden">
         <div className="relative h-72 bg-muted flex items-center justify-center">
           {imageUrl ? (
-            <Image src={imageUrl} alt={product.name} fill className="object-cover" />
+            <Image src={imageUrl} alt={product.name} fill priority sizes="(max-width: 1024px) 100vw, 624px" className="object-cover" />
           ) : (
             isEbook
               ? <BookOpen className="w-16 h-16 text-primary" strokeWidth={1.5} />

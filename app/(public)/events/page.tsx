@@ -4,6 +4,8 @@ import EventsList from '@/components/events/events-list'
 import PageHero from '@/components/shared/page-hero'
 import { HERO_IMAGES } from '@/data/hero-images'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'Events & Expos — Kiambu Road Explorer',
   description: 'Upcoming events, expos, markets and gatherings happening along the Kiambu Road corridor.',

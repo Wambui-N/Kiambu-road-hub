@@ -45,7 +45,7 @@ export default function CartPage() {
               <div key={item.product_id} className="flex items-center gap-4 p-4">
                 <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-muted shrink-0 flex items-center justify-center">
                   {imageUrl ? (
-                    <Image src={imageUrl} alt={item.name} fill className="object-cover" />
+                    <Image src={imageUrl} alt={item.name} fill sizes="64px" className="object-cover" />
                   ) : (
                     item.product_type === 'ebook'
                       ? <BookOpen className="w-6 h-6 text-primary" strokeWidth={1.5} />

@@ -5,6 +5,8 @@ import { createClient } from '@/lib/supabase/server'
 import EventDetail from '@/components/events/event-detail'
 import type { KiambuEvent } from '@/types/database'
 
+export const revalidate = 3600
+
 interface Props {
   params: Promise<{ slug: string }>
 }

@@ -6,6 +6,8 @@ import { createClient } from '@/lib/supabase/server'
 import SimpleMarkdown from '@/components/journal/simple-markdown'
 import type { PeopleProfile } from '@/types/database'
 
+export const revalidate = 3600
+
 interface Props {
   params: Promise<{ slug: string }>
 }
@@ -54,7 +56,7 @@ export default async function PeopleProfilePage({ params }: Props) {
         <div className="bg-white rounded-2xl border border-border overflow-hidden">
           {photoUrl && (
             <div className="relative h-72">
-              <Image src={photoUrl} alt={profile.name} fill className="object-cover" />
+              <Image src={photoUrl} alt={profile.name} fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
             </div>
           )}
           <div className="p-6">

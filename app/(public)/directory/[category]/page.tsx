@@ -39,9 +39,28 @@ async function getCategoryData(categorySlug: string) {
   }
 }
 
-async function getBusinesses(categorySlug: string, subcategorySlug?: string, areaSlug?: string, tagSlug?: string) {
+async function getBusinesses(categoryId: string | null, subcategorySlug?: string, areaSlug?: string, tagSlug?: string) {
   try {
     const supabase = await createClient()
+
+    // Independent id lookups (subcategory/area/tag) run in parallel — the final
+    // businesses query is the only step that genuinely depends on all of them.
+    const [subData, areaData, tagBusinessIds] = await Promise.all([
+      subcategorySlug
+        ? supabase.from('subcategories').select('id').eq('slug', subcategorySlug).single().then((r) => r.data)
+        : Promise.resolve(null),
+      areaSlug
+        ? supabase.from('areas').select('id').eq('slug', areaSlug).single().then((r) => r.data)
+        : Promise.resolve(null),
+      tagSlug
+        ? supabase.from('tags').select('id').eq('slug', tagSlug).single().then(async (r) => {
+            if (!r.data?.id) return [] as string[]
+            const { data: btRows } = await supabase.from('business_tags').select('business_id').eq('tag_id', r.data.id)
+            return (btRows ?? []).map((row) => row.business_id)
+          })
+        : Promise.resolve(null),
+    ])
+
     let query = supabase
       .from('businesses')
       .select(`
@@ -54,42 +73,10 @@ async function getBusinesses(categorySlug: string, subcategorySlug?: string, are
       `)
       .eq('status', 'published')
 
-    const { data: catData } = await supabase
-      .from('categories')
-      .select('id')
-      .eq('slug', categorySlug)
-      .single()
-
-    if (catData?.id) {
-      query = query.eq('category_id', catData.id)
-    }
-
-    if (subcategorySlug) {
-      const { data: subData } = await supabase
-        .from('subcategories')
-        .select('id')
-        .eq('slug', subcategorySlug)
-        .single()
-      if (subData?.id) query = query.eq('subcategory_id', subData.id)
-    }
-
-    if (areaSlug) {
-      const { data: areaData } = await supabase
-        .from('areas')
-        .select('id')
-        .eq('slug', areaSlug)
-        .single()
-      if (areaData?.id) query = query.eq('area_id', areaData.id)
-    }
-
-    if (tagSlug) {
-      const { data: tagData } = await supabase.from('tags').select('id').eq('slug', tagSlug).single()
-      const { data: btRows } = tagData?.id
-        ? await supabase.from('business_tags').select('business_id').eq('tag_id', tagData.id)
-        : { data: [] }
-      const businessIds = (btRows ?? []).map((r) => r.business_id)
-      query = query.in('id', businessIds.length ? businessIds : ['00000000-0000-0000-0000-000000000000'])
-    }
+    if (categoryId) query = query.eq('category_id', categoryId)
+    if (subData?.id) query = query.eq('subcategory_id', subData.id)
+    if (areaData?.id) query = query.eq('area_id', areaData.id)
+    if (tagSlug) query = query.in('id', tagBusinessIds?.length ? tagBusinessIds : ['00000000-0000-0000-0000-000000000000'])
 
     // Order: featured/sponsor (paid) first, then by date
     const { data } = await query
@@ -97,6 +84,21 @@ async function getBusinesses(categorySlug: string, subcategorySlug?: string, are
       .order('is_sponsor', { ascending: false })
       .order('created_at', { ascending: false })
 
+    return data ?? []
+  } catch {
+    return []
+  }
+}
+
+async function getAdSlots(categorySlug: string): Promise<AdSlotType[]> {
+  try {
+    const supabase = await createClient()
+    const { data } = await filterLiveAdSlots(
+      supabase
+        .from('ad_slots')
+        .select('*, advertiser:businesses(id, name, slug)')
+        .or(`page.eq.directory/${categorySlug},page.eq.global`),
+    ).order('tier').order('position')
     return data ?? []
   } catch {
     return []
@@ -139,28 +141,19 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   const filterTagSlugs = CATEGORY_FILTER_TAGS[categorySlug] ?? []
 
-  const [categoryData, businesses, filterTags] = await Promise.all([
+  const [categoryData, filterTags] = await Promise.all([
     getCategoryData(categorySlug),
-    getBusinesses(categorySlug, subcategory, area, tag),
     getFilterTags(filterTagSlugs),
   ])
 
-  // Fetch ad slots for this category page
-  let adSlots: AdSlotType[] = []
-  try {
-    const supabase = await createClient()
-    const { data } = await filterLiveAdSlots(
-      supabase
-        .from('ad_slots')
-        .select('*, advertiser:businesses(id, name, slug)')
-        .or(`page.eq.directory/${categorySlug},page.eq.global`),
-    ).order('tier').order('position')
-    adSlots = data ?? []
-  } catch { /* silently fall through to placeholders */ }
+  if (!categoryData) notFound()
+
+  const [businesses, adSlots] = await Promise.all([
+    getBusinesses(categoryData.id, subcategory, area, tag),
+    getAdSlots(categorySlug),
+  ])
 
   const tertiaryAds = adSlots.filter((s) => s.tier === 'tertiary').slice(0, 3)
-
-  if (!categoryData) notFound()
 
   const subcategories: Subcategory[] = (categoryData as { subcategories?: Subcategory[] }).subcategories ?? []
 

@@ -7,7 +7,7 @@ import {
   Briefcase, DollarSign, Inbox, MessageSquare,
   Star, Megaphone, Users, ThumbsUp, Mail, MapPin, Search, TrendingUp,
   Handshake, Tent, HeartHandshake, ShoppingBag, ClipboardList, Gift,
-  CalendarDays, UserCircle, Heart,
+  CalendarDays, UserCircle, Heart, BedDouble,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -21,6 +21,7 @@ const navItems = [
   { label: 'Agency Services',  href: '/admin/agency-services',  icon: Handshake },
   { label: 'Store Products',   href: '/admin/store-products',   icon: ShoppingBag },
   { label: 'Retreat Packages', href: '/admin/retreat-packages', icon: Tent },
+  { label: 'Hotel Listings',   href: '/admin/hotel-listings',   icon: BedDouble },
   { label: 'Community Projects', href: '/admin/community-programmes', icon: HeartHandshake },
   { label: 'Events & Expos',   href: '/admin/events',           icon: CalendarDays },
   { label: 'People Profiles',  href: '/admin/people-profiles',  icon: UserCircle },
@@ -41,6 +42,7 @@ const moderationItems = [
   { label: 'Price Submissions',href: '/admin/price-submissions',icon: ThumbsUp },
   { label: 'Agency Inquiries', href: '/admin/agency-inquiries', icon: Handshake },
   { label: 'Retreat Inquiries',href: '/admin/retreat-inquiries',icon: Tent },
+  { label: 'Hotel Reservations',href: '/admin/hotel-reservations',icon: BedDouble },
   { label: 'Project Signups',  href: '/admin/programme-signups',icon: ClipboardList },
   { label: 'Store Orders',     href: '/admin/store-orders',     icon: ShoppingBag },
   { label: 'Event Inquiries',  href: '/admin/event-inquiries',  icon: CalendarDays },

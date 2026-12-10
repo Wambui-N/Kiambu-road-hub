@@ -141,7 +141,7 @@ export default function AdSlotForm({ businesses, initialData }: AdSlotFormProps)
           <Label>Ad Image</Label>
           <div className="flex items-center gap-3 border border-border rounded-lg p-3">
             <div className="relative w-16 h-16 rounded-md overflow-hidden bg-muted shrink-0">
-              <Image src={existingImageUrl} alt="Current ad image" fill className="object-cover" />
+              <Image src={existingImageUrl} alt="Current ad image" fill sizes="64px" className="object-cover" />
             </div>
             <p className="text-xs text-muted-foreground flex-1">Current image</p>
             <button

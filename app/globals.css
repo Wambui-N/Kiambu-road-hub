@@ -155,3 +155,16 @@
   .border-brand-green { border-color: var(--brand-green); }
   .border-brand-gold { border-color: var(--brand-gold); }
 }
+
+/* CSS-only fade-up entrance (replaces a framer-motion variant previously
+   used on PageHero, so those pages no longer ship framer-motion's JS). */
+@keyframes fade-up-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer utilities {
+  .animate-hero-fade-up {
+    animation: fade-up-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}

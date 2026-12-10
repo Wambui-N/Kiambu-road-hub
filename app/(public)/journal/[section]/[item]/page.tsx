@@ -10,6 +10,8 @@ import StoreProductDetail from '@/components/journal/store-product-detail'
 import PageHero from '@/components/shared/page-hero'
 import type { AgencyService, RetreatPackage, CommunityProgramme, StoreProduct } from '@/types/database'
 
+export const revalidate = 3600
+
 interface Props {
   params: Promise<{ section: string; item: string }>
 }

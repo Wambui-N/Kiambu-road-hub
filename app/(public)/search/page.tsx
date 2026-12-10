@@ -50,23 +50,17 @@ async function searchBusinesses(params: {
       )
     }
 
-    if (params.category) {
-      const { data: catData } = await supabase
-        .from('categories')
-        .select('id')
-        .eq('slug', params.category)
-        .single()
-      if (catData?.id) query = query.eq('category_id', catData.id)
-    }
+    const [catData, areaData] = await Promise.all([
+      params.category
+        ? supabase.from('categories').select('id').eq('slug', params.category).single().then((r) => r.data)
+        : Promise.resolve(null),
+      params.area
+        ? supabase.from('areas').select('id').eq('slug', params.area).single().then((r) => r.data)
+        : Promise.resolve(null),
+    ])
 
-    if (params.area) {
-      const { data: areaData } = await supabase
-        .from('areas')
-        .select('id')
-        .eq('slug', params.area)
-        .single()
-      if (areaData?.id) query = query.eq('area_id', areaData.id)
-    }
+    if (catData?.id) query = query.eq('category_id', catData.id)
+    if (areaData?.id) query = query.eq('area_id', areaData.id)
 
     const { data } = await query
       .order('featured', { ascending: false })

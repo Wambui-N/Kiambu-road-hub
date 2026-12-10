@@ -7,6 +7,8 @@ import type { StoreProduct } from '@/types/database'
 
 const SHOP_COLOR = '#1B6B3A'
 
+export const revalidate = 3600
+
 interface Props {
   params: Promise<{ slug: string }>
 }

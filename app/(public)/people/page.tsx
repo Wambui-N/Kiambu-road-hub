@@ -5,9 +5,11 @@ import StorySubmissionForm from '@/components/people/story-submission-form'
 import PageHero from '@/components/shared/page-hero'
 import { HERO_IMAGES } from '@/data/hero-images'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
-  title: 'People of Kiambu Road — Kiambu Road Explorer',
-  description: 'Encounter with people who make Kiambu Road tick — profiles and stories from the Kiambu Road corridor.',
+  title: 'Encounter with people who make Kiambu Road tick — profiles and stories from the Kiambu Road corridor.',
+  description: 'People of Kiambu Road — Kiambu Road Explorer',
   alternates: { canonical: 'https://kiamburoad.com/people' },
 }
 
@@ -19,14 +21,8 @@ export default function PeoplePage() {
         image={HERO_IMAGES.people}
         label="People of Kiambu Road"
         title="Encounter with People Who Make Kiambu Road Tick"
-        description="Every place has a story. Behind every growing neighbourhood and community are people who shape it daily."
-      >
-        <p className="text-muted-foreground text-sm sm:text-base max-w-2xl">
-          Each month, The Kiambu Road Explorer meets the people whose lives, work, businesses, ideas or experiences are
-          connected to Kiambu Road. We ask about the person behind the name, their connection with Kiambu Road and what
-          they would like to see in the future.
-        </p>
-      </PageHero>
+        description="Every place has a story. Behind every growing neighbourhood and community are people who shape it daily. Each month, The Kiambu Road Explorer meets the people whose lives, work, businesses, ideas or experiences are connected to Kiambu Road. We ask about the person behind the name, their connection with Kiambu Road and what they would like to see in the future."
+      />
 
       {/* Banner ad slot */}
       <div className="bg-muted border-b border-border py-4">

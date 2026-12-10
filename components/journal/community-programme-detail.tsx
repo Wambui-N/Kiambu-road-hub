@@ -51,7 +51,7 @@ export default function CommunityProgrammeDetail({ programme, sectionColor }: { 
       <div className="bg-white rounded-2xl border border-border overflow-hidden">
         {imageUrl && (
           <div className="relative h-56 sm:h-72">
-            <Image src={imageUrl} alt={programme.name} fill className="object-cover" />
+            <Image src={imageUrl} alt={programme.name} fill priority sizes="(max-width: 1024px) 100vw, 1280px" className="object-cover" />
           </div>
         )}
         <div className="p-6">

@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion, type Variants } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -30,16 +27,6 @@ export interface PageHeroProps {
   breadcrumb?: PageHeroBreadcrumbItem[]
   children?: React.ReactNode
   className?: string
-}
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
-}
-
-const staggerContainer: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
 }
 
 function Breadcrumb({ items }: { items: PageHeroBreadcrumbItem[] }) {
@@ -102,6 +89,12 @@ export default function PageHero({
 }: PageHeroProps) {
   const hasImage = Boolean(image?.src) && size !== 'compact'
 
+  // Staggers the label/title/description fade-up by 80ms each, in render
+  // order — mirrors the staggerChildren: 0.08 timing this used to get from
+  // framer-motion's variants.
+  let staggerStep = 0
+  const nextDelay = () => ({ animationDelay: `${staggerStep++ * 80}ms` })
+
   if (hasImage) {
     return (
       <section
@@ -125,22 +118,20 @@ export default function PageHero({
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
           <div className="max-w-2xl">
             {breadcrumb && breadcrumb.length > 0 && <Breadcrumb items={breadcrumb} />}
-            <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-              {label && (
-                <motion.p variants={fadeUp} className="flex items-center gap-1.5 text-accent font-mono text-xs tracking-widest uppercase mb-3">
-                  {LabelIcon && <LabelIcon className="w-3.5 h-3.5" />}
-                  {label}
-                </motion.p>
-              )}
-              <motion.h1 variants={fadeUp} className="font-display font-bold text-white leading-tight text-3xl sm:text-4xl mb-3">
-                {title}
-              </motion.h1>
-              {description && (
-                <motion.p variants={fadeUp} className="text-white/85 text-base sm:text-lg mb-2">
-                  {description}
-                </motion.p>
-              )}
-            </motion.div>
+            {label && (
+              <p style={nextDelay()} className="animate-hero-fade-up flex items-center gap-1.5 text-accent font-mono text-xs tracking-widest uppercase mb-3">
+                {LabelIcon && <LabelIcon className="w-3.5 h-3.5" />}
+                {label}
+              </p>
+            )}
+            <h1 style={nextDelay()} className="animate-hero-fade-up font-display font-bold text-white leading-tight text-3xl sm:text-4xl mb-3">
+              {title}
+            </h1>
+            {description && (
+              <p style={nextDelay()} className="animate-hero-fade-up text-white/85 text-base sm:text-lg mb-2">
+                {description}
+              </p>
+            )}
             {actions && actions.length > 0 && (
               <div className="flex flex-wrap gap-3 mt-4">
                 {actions.map((a) => (
@@ -161,28 +152,26 @@ export default function PageHero({
     <section className={cn('bg-primary', bandPadding(size), className)}>
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {breadcrumb && breadcrumb.length > 0 && <Breadcrumb items={breadcrumb} />}
-        <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
-          {label && (
-            <motion.p variants={fadeUp} className="flex items-center gap-1.5 font-mono text-xs tracking-widest uppercase text-accent mb-2">
-              {LabelIcon && <LabelIcon className="w-3.5 h-3.5" />}
-              {label}
-            </motion.p>
+        {label && (
+          <p style={nextDelay()} className="animate-hero-fade-up flex items-center gap-1.5 font-mono text-xs tracking-widest uppercase text-accent mb-2">
+            {LabelIcon && <LabelIcon className="w-3.5 h-3.5" />}
+            {label}
+          </p>
+        )}
+        <h1
+          style={nextDelay()}
+          className={cn(
+            'animate-hero-fade-up font-display font-bold text-white leading-tight',
+            size === 'large' ? 'text-4xl sm:text-5xl mb-4' : size === 'medium' ? 'text-3xl sm:text-4xl mb-2' : 'text-2xl sm:text-3xl mb-1.5',
           )}
-          <motion.h1
-            variants={fadeUp}
-            className={cn(
-              'font-display font-bold text-white leading-tight',
-              size === 'large' ? 'text-4xl sm:text-5xl mb-4' : size === 'medium' ? 'text-3xl sm:text-4xl mb-2' : 'text-2xl sm:text-3xl mb-1.5',
-            )}
-          >
-            {title}
-          </motion.h1>
-          {description && (
-            <motion.p variants={fadeUp} className="text-white/70 text-sm sm:text-base max-w-2xl">
-              {description}
-            </motion.p>
-          )}
-        </motion.div>
+        >
+          {title}
+        </h1>
+        {description && (
+          <p style={nextDelay()} className="animate-hero-fade-up text-white/70 text-sm sm:text-base max-w-2xl">
+            {description}
+          </p>
+        )}
         {actions && actions.length > 0 && (
           <div className="flex flex-wrap gap-3 mt-4">
             {actions.map((a) => (

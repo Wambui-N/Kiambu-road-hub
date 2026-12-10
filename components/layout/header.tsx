@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useRef, useEffect, useLayoutEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { cn } from '@/lib/utils'
 import {
   Search, Menu, X, ChevronDown, Phone, Siren,
   UtensilsCrossed, Heart, Car, GraduationCap, ShoppingBag,
@@ -65,6 +65,12 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // The search bar is now always mounted (toggled via CSS), so it no longer
+  // gets a fresh autoFocus on each open — focus it manually instead.
+  useEffect(() => {
+    if (searchOpen) document.getElementById('header-search-input')?.focus()
+  }, [searchOpen])
+
   // Measure actual row/header heights so the fixed header can be hidden via
   // transform (no reflow of the page below it) instead of animating height,
   // which was fighting the browser's scroll-anchoring and causing a snap-back.
@@ -89,12 +95,10 @@ export default function Header() {
 
   return (
     <>
-    <motion.header
+    <header
       ref={headerRef}
-      initial={false}
-      animate={{ y: hideTopBar ? -topBarHeight : 0 }}
-      transition={{ duration: 0.25, ease: 'easeInOut' }}
-      className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm"
+      style={{ transform: `translateY(${hideTopBar ? -topBarHeight : 0}px)` }}
+      className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm transition-transform duration-[250ms] ease-in-out"
     >
       {/* Row 1 — Brand + Actions (translates out of view on scroll down, back on scroll up) */}
       <div ref={topBarRef} className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -107,7 +111,7 @@ export default function Header() {
                 width={1564}
                 height={578}
                 priority
-                className="h-12 sm:h-14 w-auto"
+                className="h-14 sm:h-16 w-auto"
               />
             </Link>
 
@@ -202,58 +206,55 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Expandable search bar */}
-      <AnimatePresence>
-        {searchOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="border-t border-border overflow-hidden"
-          >
-            <form onSubmit={handleSearch} className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3">
-              <div className="flex gap-2">
-                <Input
-                  autoFocus
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search restaurants, hospitals, schools..."
-                  className="flex-1 border-primary/30 focus-visible:ring-primary"
-                />
-                <Button type="submit" className="bg-primary hover:bg-primary/90">
-                  <Search className="w-4 h-4 mr-1" /> Search
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => setSearchOpen(false)}
-                >
-                  Cancel
-                </Button>
-              </div>
-            </form>
-          </motion.div>
+      {/* Expandable search bar — always mounted, toggled via a max-height
+          transition since CSS can't animate to/from `height: auto`. */}
+      <div
+        className={cn(
+          'border-t border-border overflow-hidden transition-all duration-200',
+          searchOpen ? 'max-h-28 opacity-100' : 'max-h-0 opacity-0',
         )}
-      </AnimatePresence>
-    </motion.header>
+      >
+        <form onSubmit={handleSearch} className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3">
+          <div className="flex gap-2">
+            <Input
+              id="header-search-input"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search restaurants, hospitals, schools..."
+              className="flex-1 border-primary/30 focus-visible:ring-primary"
+              tabIndex={searchOpen ? 0 : -1}
+            />
+            <Button type="submit" className="bg-primary hover:bg-primary/90">
+              <Search className="w-4 h-4 mr-1" /> Search
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setSearchOpen(false)}
+            >
+              Cancel
+            </Button>
+          </div>
+        </form>
+      </div>
+    </header>
 
     {/* Spacer — reserves the header's (constant) full height since the header itself is now fixed */}
     <div style={{ height: headerHeight }} />
 
     {/* Mobile nav drawer — rendered outside the header so its own `fixed` positioning
         isn't captured by the header's transform (a `transform`-bearing ancestor becomes
-        the containing block for `position: fixed` descendants). */}
-    <AnimatePresence>
-      {mobileOpen && (
-          <motion.div
-            initial={{ x: '100%', opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: '100%', opacity: 0 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 top-14 bg-white z-40 md:hidden overflow-y-auto"
-          >
-            <nav className="px-4 py-6 flex flex-col gap-1">
+        the containing block for `position: fixed` descendants). Always mounted and
+        toggled via a transform/opacity transition rather than conditionally rendered,
+        since it's already `fixed` so staying mounted costs no layout. */}
+    <div
+      aria-hidden={!mobileOpen}
+      className={cn(
+        'fixed inset-0 top-14 bg-white z-40 md:hidden overflow-y-auto transition-all duration-300 ease-out',
+        mobileOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0 pointer-events-none',
+      )}
+    >
+      <nav className="px-4 py-6 flex flex-col gap-1">
               <Link
                 href="/emergency"
                 onClick={() => setMobileOpen(false)}
@@ -334,9 +335,7 @@ export default function Header() {
                 </Link>
               </div>
             </nav>
-          </motion.div>
-      )}
-    </AnimatePresence>
+    </div>
     </>
   )
 }

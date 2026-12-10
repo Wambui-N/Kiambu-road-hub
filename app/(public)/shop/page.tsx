@@ -6,6 +6,8 @@ import { HERO_IMAGES } from '@/data/hero-images'
 
 const SHOP_COLOR = '#1B6B3A'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'Shop — Kiambu Road Explorer',
   description: 'Explorer Merchandise — official Kiambu Road Explorer gear, delivered locally.',

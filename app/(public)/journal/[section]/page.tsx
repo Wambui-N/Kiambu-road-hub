@@ -23,6 +23,8 @@ const FUNCTIONAL_SLUGS = new Set([
   'e-books',
 ])
 
+export const revalidate = 3600
+
 interface Props {
   params: Promise<{ section: string }>
 }

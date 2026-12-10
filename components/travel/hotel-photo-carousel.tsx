@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Building2 } from 'lucide-react'
 
@@ -8,6 +8,8 @@ interface HotelPhoto {
   src: string
   alt: string
 }
+
+const AUTOPLAY_DELAY_MS = 4000
 
 export default function HotelPhotoCarousel({
   images,
@@ -19,9 +21,24 @@ export default function HotelPhotoCarousel({
   const scrollRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
+  const scrollToIndex = (index: number) => {
+    const el = scrollRef.current
+    if (!el) return
+    const clamped = (index + images.length) % images.length
+    el.scrollTo({ left: clamped * el.clientWidth, behavior: 'smooth' })
+    setActive(clamped)
+  }
+
+  useEffect(() => {
+    if (images.length < 2) return
+    const timer = setTimeout(() => scrollToIndex(active + 1), AUTOPLAY_DELAY_MS)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, images.length])
+
   if (images.length === 0) {
     return (
-      <div className="relative h-56 bg-muted flex items-center justify-center">
+      <div className="relative h-80 bg-muted flex items-center justify-center">
         <Building2 className="w-10 h-10 text-muted-foreground/40" />
       </div>
     )
@@ -29,7 +46,7 @@ export default function HotelPhotoCarousel({
 
   if (images.length === 1) {
     return (
-      <div className="relative h-56">
+      <div className="relative h-80">
         <Image
           src={images[0].src}
           alt={images[0].alt}
@@ -42,14 +59,6 @@ export default function HotelPhotoCarousel({
     )
   }
 
-  const scrollToIndex = (index: number) => {
-    const el = scrollRef.current
-    if (!el) return
-    const clamped = (index + images.length) % images.length
-    el.scrollTo({ left: clamped * el.clientWidth, behavior: 'smooth' })
-    setActive(clamped)
-  }
-
   const handleScroll = () => {
     const el = scrollRef.current
     if (!el || el.clientWidth === 0) return
@@ -57,7 +66,7 @@ export default function HotelPhotoCarousel({
   }
 
   return (
-    <div className="relative h-56 group">
+    <div className="relative h-80 group">
       <div
         ref={scrollRef}
         onScroll={handleScroll}
@@ -93,18 +102,6 @@ export default function HotelPhotoCarousel({
       >
         <ChevronRight className="w-4 h-4" />
       </button>
-
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
-        {images.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => scrollToIndex(i)}
-            aria-label={`Go to photo ${i + 1}`}
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${i === active ? 'bg-white' : 'bg-white/50'}`}
-          />
-        ))}
-      </div>
     </div>
   )
 }

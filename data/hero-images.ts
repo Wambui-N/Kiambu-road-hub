@@ -28,11 +28,11 @@ export const HERO_IMAGES = {
   people: { src: pexels('8124246'), alt: 'Two colleagues reviewing documents together' },
   shop: { src: pexels('33337874'), alt: 'A colourful display of beaded bracelets' },
   askKiambuRoad: { src: pexels('40592783'), alt: 'A group stacking their hands together in unity' },
-  about: { src: unsplash('1600880292203-757bb62b4baf'), alt: 'A team collaborating together' },
+  about: { src: pexels('6077775'), alt: 'A team collaborating together' },
   advertise: { src: unsplash('1521791136064-7986c2920216'), alt: 'A business meeting' },
-  partner: { src: unsplash('1556741533-411cf82e4e2d'), alt: 'A handshake between partners' },
+  partner: { src: pexels('7970825'), alt: 'A handshake between partners' },
   otherServices: { src: unsplash('1504328345606-18bbc8c9d7d1'), alt: 'Tools and workshop equipment' },
-  listYourBusiness: { src: unsplash('1556740758-90de374c12ad'), alt: 'A small local shopfront' },
+  listYourBusiness: { src: pexels('7648027'), alt: 'A small local shopfront' },
   contact: { src: pexels('7432872'), alt: 'A person reaching out on their phone, ready to connect' },
 } as const satisfies Record<string, HeroImage>
 

@@ -492,6 +492,9 @@ export interface StoreProduct {
   image_path: string | null
   digital_file_path: string | null
   coming_soon: boolean
+  author: string | null
+  page_count: number | null
+  format: string | null
   status: ContentStatus
   sort_order: number
   created_at: string

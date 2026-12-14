@@ -168,3 +168,16 @@
     animation: fade-up-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
+
+/* CSS-only "book opening" entrance for the book detail page cover. */
+@keyframes book-open {
+  from { opacity: 0; transform: rotateY(-25deg); }
+  to { opacity: 1; transform: rotateY(0deg); }
+}
+
+@layer utilities {
+  .animate-book-open {
+    animation: book-open 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-style: preserve-3d;
+  }
+}

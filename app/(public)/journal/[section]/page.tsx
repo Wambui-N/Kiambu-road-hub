@@ -10,6 +10,7 @@ import AgencyServicesGrid from '@/components/journal/agency-services-grid'
 import RetreatPackagesGrid from '@/components/journal/retreat-packages-grid'
 import CommunityProgrammesGrid from '@/components/journal/community-programmes-grid'
 import StoreProductsGrid from '@/components/journal/store-products-grid'
+import BookListings from '@/components/journal/book-listings'
 import PageHero from '@/components/shared/page-hero'
 import { MAGAZINE_SECTION_IMAGES } from '@/data/hero-images'
 
@@ -216,7 +217,7 @@ export default async function JournalSectionPage({ params }: Props) {
                     ))}
                   </div>
                 </div>
-                <StoreProductsGrid productType="ebook" basePath="/journal/e-books" sectionColor={sectionColor} />
+                <BookListings sectionColor={sectionColor} />
               </>
             ) : articles.length === 0 ? (
               <div className="text-center py-20">

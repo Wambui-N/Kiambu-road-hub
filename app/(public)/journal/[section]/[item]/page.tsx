@@ -7,6 +7,7 @@ import AgencyServiceDetail from '@/components/journal/agency-service-detail'
 import RetreatPackageDetail from '@/components/journal/retreat-package-detail'
 import CommunityProgrammeDetail from '@/components/journal/community-programme-detail'
 import StoreProductDetail from '@/components/journal/store-product-detail'
+import BookDetail from '@/components/journal/book-detail'
 import PageHero from '@/components/shared/page-hero'
 import type { AgencyService, RetreatPackage, CommunityProgramme, StoreProduct } from '@/types/database'
 
@@ -89,7 +90,11 @@ export default async function JournalItemPage({ params }: Props) {
         {result.kind === 'agency_service' && <AgencyServiceDetail service={result.data} sectionColor={sectionColor} />}
         {result.kind === 'retreat_package' && <RetreatPackageDetail pkg={result.data} sectionColor={sectionColor} />}
         {result.kind === 'community_programme' && <CommunityProgrammeDetail programme={result.data} sectionColor={sectionColor} />}
-        {result.kind === 'store_product' && <StoreProductDetail product={result.data} sectionColor={sectionColor} />}
+        {result.kind === 'store_product' && (
+          result.data.product_type === 'ebook'
+            ? <BookDetail product={result.data} sectionColor={sectionColor} />
+            : <StoreProductDetail product={result.data} sectionColor={sectionColor} />
+        )}
       </div>
     </div>
   )

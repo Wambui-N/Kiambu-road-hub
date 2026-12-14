@@ -31,6 +31,9 @@ export default function StoreProductForm({ initialData }: StoreProductFormProps)
     image_path: (initialData?.image_path as string) ?? '',
     digital_file_path: (initialData?.digital_file_path as string) ?? '',
     coming_soon: (initialData?.coming_soon as boolean) ?? false,
+    author: (initialData?.author as string) ?? '',
+    page_count: (initialData?.page_count as string)?.toString() ?? '',
+    format: (initialData?.format as string) ?? '',
     status: (initialData?.status as string) ?? 'draft',
   })
 
@@ -57,6 +60,9 @@ export default function StoreProductForm({ initialData }: StoreProductFormProps)
         ...form,
         price: Number(form.price || 0),
         digital_file_path: isEbook ? form.digital_file_path : null,
+        author: isEbook && form.author ? form.author : null,
+        format: isEbook && form.format ? form.format : null,
+        page_count: isEbook && form.page_count ? Number(form.page_count) : null,
       }
       if (initialData?.id) {
         const { error } = await supabase.from('store_products').update(payload).eq('id', initialData.id as string)
@@ -113,6 +119,23 @@ export default function StoreProductForm({ initialData }: StoreProductFormProps)
         <Label>Description</Label>
         <Textarea value={form.description} onChange={(e) => setField('description', e.target.value)} rows={4} />
       </div>
+
+      {isEbook && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="space-y-1.5">
+            <Label>Author</Label>
+            <Input value={form.author} onChange={(e) => setField('author', e.target.value)} placeholder="e.g. Jane Mwangi" />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Page Count</Label>
+            <Input type="number" min="0" value={form.page_count} onChange={(e) => setField('page_count', e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Format</Label>
+            <Input value={form.format} onChange={(e) => setField('format', e.target.value)} placeholder="e.g. PDF + EPUB" />
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">

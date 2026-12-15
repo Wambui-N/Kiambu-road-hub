@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Loader2, UploadCloud, X, FileText } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { createClient } from '@/lib/supabase/client'
+import { compressImageFile } from '@/lib/image-compression'
 import { toast } from 'sonner'
 
 interface FileUploadFieldProps {
@@ -36,7 +37,8 @@ export default function FileUploadField({
   publicUrlBase,
 }: FileUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [uploading, setUploading] = useState(false)
+  const [stage, setStage] = useState<'idle' | 'compressing' | 'uploading'>('idle')
+  const uploading = stage !== 'idle'
 
   const previewUrl = value && !isPrivate
     ? publicUrlBase
@@ -51,18 +53,29 @@ export default function FileUploadField({
       toast.error('File type not accepted.')
       return
     }
-    if (file.size > maxBytes) {
+    // A generous raw-input cap so we don't try to decode something pathological —
+    // the real maxBytes check happens below, after compression has a chance to shrink it.
+    if (file.size > Math.max(maxBytes, 25 * 1024 * 1024)) {
       toast.error(`File must be under ${Math.round(maxBytes / (1024 * 1024))} MB.`)
       return
     }
 
-    setUploading(true)
     try {
+      setStage('compressing')
+      const toUpload = await compressImageFile(file)
+
+      if (toUpload.size > maxBytes) {
+        toast.error(`File must be under ${Math.round(maxBytes / (1024 * 1024))} MB.`)
+        setStage('idle')
+        return
+      }
+
+      setStage('uploading')
       const supabase = createClient()
       const ext = file.name.split('.').pop()
       const path = `${folder ? `${folder}/` : ''}${crypto.randomUUID()}.${ext}`
 
-      const { error } = await supabase.storage.from(bucket).upload(path, file, {
+      const { error } = await supabase.storage.from(bucket).upload(path, toUpload, {
         cacheControl: '3600',
         upsert: false,
       })
@@ -73,7 +86,7 @@ export default function FileUploadField({
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : 'Upload failed')
     } finally {
-      setUploading(false)
+      setStage('idle')
     }
   }
 
@@ -109,7 +122,7 @@ export default function FileUploadField({
           className="w-full flex flex-col items-center justify-center gap-2 border-2 border-dashed border-border rounded-lg py-6 text-sm text-muted-foreground hover:border-primary hover:text-primary transition-colors disabled:opacity-60"
         >
           {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <UploadCloud className="w-5 h-5" />}
-          {uploading ? 'Uploading...' : 'Click to upload'}
+          {stage === 'compressing' ? 'Compressing...' : stage === 'uploading' ? 'Uploading...' : 'Click to upload'}
         </button>
       )}
 

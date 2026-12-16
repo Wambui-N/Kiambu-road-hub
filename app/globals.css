@@ -62,7 +62,7 @@
   --secondary: oklch(0.95 0.01 90);
   --secondary-foreground: oklch(0.25 0 0);
   --muted: oklch(0.95 0.005 90);
-  --muted-foreground: oklch(0.40 0.014 266);
+  --muted-foreground: oklch(0.32 0.014 266);
   --accent: oklch(0.76 0.14 75);            /* Warm Gold #E8A020 */
   --accent-foreground: oklch(0.12 0 0);
   --destructive: oklch(0.577 0.245 27.325);

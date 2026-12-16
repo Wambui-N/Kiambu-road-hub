@@ -114,7 +114,6 @@ export default async function ArticleDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
       />
-      <ShareBar url={articleUrl} title={article.title} variant="popup" />
       <ReadingProgressBar targetId="article-body" />
 
       <div className="min-h-screen bg-brand-surface">

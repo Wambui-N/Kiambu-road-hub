@@ -1,14 +1,13 @@
 'use client'
 
-import { useState, useEffect, useCallback, type ComponentType } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { X, Copy, Check, Mail, Linkedin } from 'lucide-react'
+import { useState, type ComponentType } from 'react'
+import { Copy, Check, Mail, Linkedin } from 'lucide-react'
 import { SiFacebook, SiX, SiPinterest, SiInstagram, SiWhatsapp } from 'react-icons/si'
 
 interface ShareBarProps {
   url: string
   title: string
-  variant?: 'inline' | 'floating' | 'popup'
+  variant?: 'inline' | 'floating'
 }
 
 interface ShareButton {
@@ -115,20 +114,6 @@ function ShareButtons({ url, title }: { url: string; title: string }) {
 }
 
 export default function ShareBar({ url, title, variant = 'inline' }: ShareBarProps) {
-  const [showPopup, setShowPopup] = useState(false)
-
-  const handleScroll = useCallback(() => {
-    const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)
-    if (scrolled > 0.8 && !showPopup) setShowPopup(true)
-  }, [showPopup])
-
-  useEffect(() => {
-    if (variant === 'popup') {
-      window.addEventListener('scroll', handleScroll, { passive: true })
-      return () => window.removeEventListener('scroll', handleScroll)
-    }
-  }, [variant, handleScroll])
-
   if (variant === 'inline') {
     return (
       <div className="bg-white rounded-2xl border border-border p-6">
@@ -160,36 +145,6 @@ export default function ShareBar({ url, title, variant = 'inline' }: ShareBarPro
           </button>
         ))}
       </div>
-    )
-  }
-
-  if (variant === 'popup') {
-    return (
-      <AnimatePresence>
-        {showPopup && (
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 40 }}
-            transition={{ type: 'spring', damping: 18 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4"
-          >
-            <div className="bg-white rounded-2xl border border-border shadow-xl p-6">
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-semibold text-sm">Enjoy this blog? Please spread the word :)</span>
-                <button
-                  type="button"
-                  onClick={() => setShowPopup(false)}
-                  className="w-6 h-6 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <ShareButtons url={url} title={title} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     )
   }
 

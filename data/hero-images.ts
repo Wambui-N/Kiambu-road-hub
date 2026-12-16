@@ -69,12 +69,12 @@ export const CATEGORY_IMAGES: Record<string, HeroImage> = {
 
 export const MAGAZINE_SECTION_IMAGES: Record<string, HeroImage> = {
   'dear-doctor': { src: pexels('4989130'), alt: "A doctor's hands holding a stethoscope" },
-  'this-n-that': { src: pexels('6210605'), alt: 'Two friends taking in a Nairobi sunset from a rooftop balcony' },
+  'lifestyle-blog': { src: pexels('6210605'), alt: 'Two friends taking in a Nairobi sunset from a rooftop balcony' },
   'prayer-verse': { src: pexels('6860482'), alt: 'A hand turning the pages of a Bible' },
   'reflections': { src: pexels('8970173'), alt: 'A sunset glowing through the trees' },
-  'e-books': { src: pexels('9490662'), alt: 'A stack of books on a table' },
+  'explorer-publications': { src: pexels('9490662'), alt: 'A stack of books on a table' },
   'home-beyond': { src: pexels('36341341'), alt: 'A safari vehicle on a dirt road through the bush' },
-  'nature-trivia': { src: pexels('9491008'), alt: 'Hands linked together in a show of unity' },
-  'business-notes': { src: pexels('936137'), alt: 'Reading the business section of a newspaper' },
-  'business-opportunities': { src: pexels('9432945'), alt: 'A group collaborating around a laptop' },
+  'sponsored-features': { src: pexels('9491008'), alt: 'Hands linked together in a show of unity' },
+  'business-agency': { src: pexels('936137'), alt: 'Reading the business section of a newspaper' },
+  'community-projects': { src: pexels('9432945'), alt: 'A group collaborating around a laptop' },
 }

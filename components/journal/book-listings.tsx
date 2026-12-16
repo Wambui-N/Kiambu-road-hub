@@ -88,7 +88,7 @@ export default async function BookListings({ sectionColor }: { sectionColor: str
                 <div className="flex flex-wrap gap-3 mt-auto">
                   <AddToCartButton product={book} />
                   <Link
-                    href={`/journal/e-books/${book.slug}`}
+                    href={`/journal/explorer-publications/${book.slug}`}
                     className="inline-flex items-center justify-center h-11 px-5 rounded-lg border border-border text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
                   >
                     View Details

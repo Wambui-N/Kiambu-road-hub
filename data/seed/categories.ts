@@ -278,15 +278,15 @@ export const AREAS = [
 export const JOURNAL_SECTIONS = [
   { name: 'Health Digest',           slug: 'health-digest',           tagline: 'Health: the greatest wealth',                      sort_order: 1  },
   { name: 'Dear Doctor',             slug: 'dear-doctor',             tagline: 'Ask the expert',                                   sort_order: 2  },
-  { name: 'Lifestyle Blog',          slug: 'this-n-that',             tagline: 'Enriching your lifestyle',                         sort_order: 3  },
+  { name: 'Lifestyle Blog',          slug: 'lifestyle-blog',          tagline: 'Enriching your lifestyle',                         sort_order: 3  },
   { name: 'Prayer & Verse',          slug: 'prayer-verse',            tagline: 'Beyond the scriptures',                            sort_order: 4  },
   { name: 'Reflections',             slug: 'reflections',             tagline: 'A moment to think. A reason to hope.',             sort_order: 5  },
-  { name: 'Explorer Publications',   slug: 'e-books',                 tagline: 'Read your way to a good life',                     sort_order: 6  },
+  { name: 'Explorer Publications',   slug: 'explorer-publications',   tagline: 'Read your way to a good life',                     sort_order: 6  },
   { name: 'Home & Beyond',           slug: 'home-beyond',             tagline: 'Discover more. Explore more. Enjoy more.',         sort_order: 7  },
-  { name: 'Sponsored Features',      slug: 'nature-trivia',           tagline: 'Bits and pieces on nature and wildlife',           sort_order: 9  },
-  { name: 'Business Agency',        slug: 'business-notes',          tagline: 'Quotes that mean business',                        sort_order: 10 },
-  { name: 'Community Projects',     slug: 'business-opportunities',  tagline: 'Campaigns making a difference on Kiambu Road',     sort_order: 11 },
-  { name: 'News',                    slug: 'newswatch',               tagline: 'For the latest news, stories, events and statements', sort_order: 13 },
+  { name: 'Sponsored Features',      slug: 'sponsored-features',      tagline: 'Bits and pieces on nature and wildlife',           sort_order: 9  },
+  { name: 'Business Agency',        slug: 'business-agency',         tagline: 'Quotes that mean business',                        sort_order: 10 },
+  { name: 'Community Projects',     slug: 'community-projects',      tagline: 'Campaigns making a difference on Kiambu Road',     sort_order: 11 },
+  { name: 'News',                    slug: 'news',                    tagline: 'For the latest news, stories, events and statements', sort_order: 13 },
 ] as const
 
 export type CategorySlug = typeof CATEGORIES[number]['slug']
@@ -295,13 +295,41 @@ export type JournalSectionSlug = typeof JOURNAL_SECTIONS[number]['slug']
 export const SECTION_COLORS: Record<JournalSectionSlug, string> = {
   'health-digest':          '#10B981',
   'dear-doctor':            '#14B8A6',
-  'this-n-that':            '#8B5CF6',
+  'lifestyle-blog':         '#8B5CF6',
   'prayer-verse':           '#A78BFA',
   'reflections':            '#F59E0B',
-  'e-books':                '#EF4444',
+  'explorer-publications':  '#EF4444',
   'home-beyond':            '#3B82F6',
-  'nature-trivia':          '#22C55E',
-  'business-notes':         '#E8A020',
-  'business-opportunities': '#D97706',
-  'newswatch':              '#EC4899',
+  'sponsored-features':     '#22C55E',
+  'business-agency':        '#E8A020',
+  'community-projects':     '#D97706',
+  'news':                   '#EC4899',
+}
+
+/**
+ * Reader-facing blurb shown inside the hero (via PageHero's `children` slot)
+ * for plain article-grid sections — a legible, on-brand "welcome" card over
+ * the hero photo. Only sections with their own listing-style intro card
+ * (Business Agency, Home & Beyond, Community Projects, Explorer Publications)
+ * or a bespoke hero (Health Digest) are intentionally excluded.
+ */
+export const JOURNAL_SECTION_INTROS: Partial<Record<JournalSectionSlug, string>> = {
+  'dear-doctor':
+    "Kiambu Road Explorer exists to make life better for our readers. Dear Doctor brings you trusted answers to your " +
+    'health questions from local experts. Share them with friends and family, and always give us feedback on how to serve you better.',
+  'lifestyle-blog':
+    'Kiambu Road Explorer exists to make life better for our readers. The lifestyle blog brings you carefully curated ' +
+    'articles to enrich your personal and social life. Share them with friends and family, and always give us feedback on how to serve you better.',
+  'prayer-verse':
+    'Kiambu Road Explorer exists to make life better for our readers. Prayer & Verse brings you reflections and scripture ' +
+    'to nourish your spirit. Share them with friends and family, and always give us feedback on how to serve you better.',
+  'reflections':
+    'Kiambu Road Explorer exists to make life better for our readers. Reflections brings you thoughtful pieces to help ' +
+    'you pause and ponder. Share them with friends and family, and always give us feedback on how to serve you better.',
+  'sponsored-features':
+    'Kiambu Road Explorer exists to make life better for our readers. Sponsored Features brings you bits and pieces on ' +
+    'nature, wildlife and the world around us. Share them with friends and family, and always give us feedback on how to serve you better.',
+  'news':
+    'Kiambu Road Explorer exists to make life better for our readers. News keeps you up to date with the latest stories, ' +
+    'events and statements from around Kiambu Road. Share them with friends and family, and always give us feedback on how to serve you better.',
 }

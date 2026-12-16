@@ -46,7 +46,7 @@ export default async function AgencyServicesGrid({ sectionColor }: { sectionColo
           return (
             <Link
               key={service.id}
-              href={`/journal/business-notes/${service.slug}`}
+              href={`/journal/business-agency/${service.slug}`}
               className="group bg-white rounded-2xl border border-border overflow-hidden hover:border-primary hover:shadow-md transition-all flex flex-col"
             >
               {imageUrl && (

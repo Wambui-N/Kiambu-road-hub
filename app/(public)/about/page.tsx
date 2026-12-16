@@ -66,7 +66,7 @@ export default function AboutPage() {
                 We aim to become the most important reference platform for everything about Kiambu Road —
                 from{' '}
                 <Link href="/directory" className="text-primary hover:underline font-semibold">Business</Link>,{' '}
-                <Link href="/journal/newswatch" className="text-primary hover:underline font-semibold">News</Link>{' '}
+                <Link href="/journal/news" className="text-primary hover:underline font-semibold">News</Link>{' '}
                 and{' '}
                 <Link href="/leisure-outdoors" className="text-primary hover:underline font-semibold">Events</Link>{' '}
                 to Social Life.

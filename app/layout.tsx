@@ -1,18 +1,38 @@
 import type { Metadata } from 'next'
-import { Playfair_Display, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import { JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Suspense } from 'react'
 import { Toaster } from '@/components/ui/sonner'
 import AttributionTracker from '@/components/analytics/attribution-tracker'
 import './globals.css'
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const satoshi = localFont({
+  src: [
+    { path: '../public/fonts/Satoshi-Light.otf', weight: '300', style: 'normal' },
+    { path: '../public/fonts/Satoshi-LightItalic.otf', weight: '300', style: 'italic' },
+    { path: '../public/fonts/Satoshi-Regular.otf', weight: '400', style: 'normal' },
+    { path: '../public/fonts/Satoshi-Italic.otf', weight: '400', style: 'italic' },
+    { path: '../public/fonts/Satoshi-Medium.otf', weight: '500', style: 'normal' },
+    { path: '../public/fonts/Satoshi-MediumItalic.otf', weight: '500', style: 'italic' },
+    { path: '../public/fonts/Satoshi-Bold.otf', weight: '700', style: 'normal' },
+    { path: '../public/fonts/Satoshi-BoldItalic.otf', weight: '700', style: 'italic' },
+    { path: '../public/fonts/Satoshi-Black.otf', weight: '900', style: 'normal' },
+    { path: '../public/fonts/Satoshi-BlackItalic.otf', weight: '900', style: 'italic' },
+  ],
   variable: '--font-sans',
   display: 'swap',
 })
 
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
+const brule = localFont({
+  src: [
+    { path: '../public/fonts/Brule-Light.woff', weight: '300', style: 'normal' },
+    { path: '../public/fonts/Brule-Regular.woff', weight: '400', style: 'normal' },
+    { path: '../public/fonts/Brule-Text.woff', weight: '450', style: 'normal' },
+    { path: '../public/fonts/Brule-Medium.woff', weight: '500', style: 'normal' },
+    { path: '../public/fonts/Brule-SemiBold.woff', weight: '600', style: 'normal' },
+    { path: '../public/fonts/Brule-Bold.woff', weight: '700', style: 'normal' },
+    { path: '../public/fonts/Brule-ExtraBold.woff', weight: '800', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
 })
@@ -67,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${playfairDisplay.variable} ${jetbrainsMono.variable}`}
+      className={`${satoshi.variable} ${brule.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans antialiased" suppressHydrationWarning>

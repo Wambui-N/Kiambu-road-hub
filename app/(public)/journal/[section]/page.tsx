@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
-import { JOURNAL_SECTIONS, SECTION_COLORS } from '@/data/seed/categories'
+import { JOURNAL_SECTIONS, SECTION_COLORS, JOURNAL_SECTION_INTROS } from '@/data/seed/categories'
 import { Calendar, Clock, MessageCircle, Share2, Megaphone, PenLine } from 'lucide-react'
 import type { Article } from '@/types/database'
 import AgencyServicesGrid from '@/components/journal/agency-services-grid'
@@ -18,10 +18,10 @@ import { MAGAZINE_SECTION_IMAGES } from '@/data/hero-images'
 // article grid below. Everything else (including the restored Dear Doctor,
 // which is a plain section with no articles yet) falls through unchanged.
 const FUNCTIONAL_SLUGS = new Set([
-  'business-notes',
+  'business-agency',
   'home-beyond',
-  'business-opportunities',
-  'e-books',
+  'community-projects',
+  'explorer-publications',
 ])
 
 export const revalidate = 3600
@@ -166,7 +166,16 @@ export default async function JournalSectionPage({ params }: Props) {
           title={section.name}
           description={section.tagline}
           breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Magazine', href: '/journal' }]}
-        />
+        >
+          {JOURNAL_SECTION_INTROS[sectionSlug as keyof typeof JOURNAL_SECTION_INTROS] && (
+            <div className="bg-black/40 backdrop-blur-sm border border-white/20 rounded-xl p-4 sm:p-5 max-w-xl">
+              <p className="text-white/90 text-sm leading-relaxed">
+                {JOURNAL_SECTION_INTROS[sectionSlug as keyof typeof JOURNAL_SECTION_INTROS]}
+              </p>
+              <p className="font-display font-semibold text-white mt-2">Happy reading, always!</p>
+            </div>
+          )}
+        </PageHero>
       )}
 
       {/* Large banner ad slot */}
@@ -183,23 +192,13 @@ export default async function JournalSectionPage({ params }: Props) {
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10">
         <div>
-            {sectionSlug === 'this-n-that' && (
-              <div className="rounded-2xl p-6 mb-8 bg-white border border-border">
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Kiambu Road Explorer exists to make life better for our readers. The lifestyle blog brings you carefully
-                  curated articles to enrich your personal and social life. Share them with friends and family, and always
-                  give us feedback on how to serve you better.
-                </p>
-                <p className="font-display font-semibold mt-3">Happy reading, always!</p>
-              </div>
-            )}
-            {sectionSlug === 'business-notes' ? (
+            {sectionSlug === 'business-agency' ? (
               <AgencyServicesGrid sectionColor={sectionColor} />
             ) : sectionSlug === 'home-beyond' ? (
               <RetreatPackagesGrid sectionColor={sectionColor} />
-            ) : sectionSlug === 'business-opportunities' ? (
+            ) : sectionSlug === 'community-projects' ? (
               <CommunityProgrammesGrid sectionColor={sectionColor} />
-            ) : sectionSlug === 'e-books' ? (
+            ) : sectionSlug === 'explorer-publications' ? (
               <>
                 <div className="rounded-2xl p-6 mb-8 bg-white border border-border">
                   <h2 className="font-display text-xl font-bold mb-2">Practical ideas. Useful knowledge. Local perspectives.</h2>

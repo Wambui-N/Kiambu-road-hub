@@ -51,7 +51,7 @@ export default async function CommunityProgrammesGrid({ sectionColor }: { sectio
               return (
                 <Link
                   key={programme.id}
-                  href={`/journal/business-opportunities/${programme.slug}`}
+                  href={`/journal/community-projects/${programme.slug}`}
                   className="group bg-white rounded-2xl border border-border overflow-hidden hover:border-primary hover:shadow-md transition-all flex flex-col"
                 >
                   {imageUrl && (

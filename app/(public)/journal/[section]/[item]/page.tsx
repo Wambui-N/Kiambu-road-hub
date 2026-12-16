@@ -21,7 +21,7 @@ async function getItem(sectionSlug: string, itemSlug: string) {
   const supabase = await createClient()
 
   switch (sectionSlug) {
-    case 'business-notes': {
+    case 'business-agency': {
       const { data } = await supabase.from('agency_services').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'agency_service' as const, data: data as AgencyService } : null
     }
@@ -29,11 +29,11 @@ async function getItem(sectionSlug: string, itemSlug: string) {
       const { data } = await supabase.from('retreat_packages').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'retreat_package' as const, data: data as RetreatPackage } : null
     }
-    case 'business-opportunities': {
+    case 'community-projects': {
       const { data } = await supabase.from('community_programmes').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'community_programme' as const, data: data as CommunityProgramme } : null
     }
-    case 'e-books': {
+    case 'explorer-publications': {
       const { data } = await supabase.from('store_products').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'store_product' as const, data: data as StoreProduct } : null
     }

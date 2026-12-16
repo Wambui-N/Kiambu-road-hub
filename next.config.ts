@@ -35,12 +35,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/books-and-guides',
-        destination: '/journal/e-books',
+        destination: '/journal/explorer-publications',
         permanent: true,
       },
       {
         source: '/books-and-guides/:path*',
-        destination: '/journal/e-books',
+        destination: '/journal/explorer-publications',
         permanent: true,
       },
       {
@@ -56,6 +56,66 @@ const nextConfig: NextConfig = {
       {
         source: '/journal/destination-beyond',
         destination: '/journal/home-beyond',
+        permanent: true,
+      },
+      {
+        source: '/journal/this-n-that',
+        destination: '/journal/lifestyle-blog',
+        permanent: true,
+      },
+      {
+        source: '/journal/this-n-that/:path*',
+        destination: '/journal/lifestyle-blog/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal/e-books',
+        destination: '/journal/explorer-publications',
+        permanent: true,
+      },
+      {
+        source: '/journal/e-books/:path*',
+        destination: '/journal/explorer-publications/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal/nature-trivia',
+        destination: '/journal/sponsored-features',
+        permanent: true,
+      },
+      {
+        source: '/journal/nature-trivia/:path*',
+        destination: '/journal/sponsored-features/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal/business-notes',
+        destination: '/journal/business-agency',
+        permanent: true,
+      },
+      {
+        source: '/journal/business-notes/:path*',
+        destination: '/journal/business-agency/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal/business-opportunities',
+        destination: '/journal/community-projects',
+        permanent: true,
+      },
+      {
+        source: '/journal/business-opportunities/:path*',
+        destination: '/journal/community-projects/:path*',
+        permanent: true,
+      },
+      {
+        source: '/journal/newswatch',
+        destination: '/journal/news',
+        permanent: true,
+      },
+      {
+        source: '/journal/newswatch/:path*',
+        destination: '/journal/news/:path*',
         permanent: true,
       },
       {

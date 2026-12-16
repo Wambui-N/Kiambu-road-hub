@@ -22,7 +22,7 @@ async function getFeaturedArticles(): Promise<FeaturedArticle[]> {
     const { data: section } = await supabase
       .from('journal_sections')
       .select('id')
-      .eq('slug', 'nature-trivia')
+      .eq('slug', 'sponsored-features')
       .single()
 
     if (!section) return []
@@ -59,7 +59,7 @@ export default async function CurrentFeatures() {
               New sponsored features are added to the magazine regularly — check back soon.
             </p>
             <Link
-              href="/journal/nature-trivia"
+              href="/journal/sponsored-features"
               className="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors"
             >
               Visit Sponsored Features

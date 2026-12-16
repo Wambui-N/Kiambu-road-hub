@@ -25,10 +25,10 @@ const PRIMARY_NAV_LINKS = [
 const SHOP_LINK = { label: 'Shop', href: '/shop' }
 
 const SECONDARY_NAV_LINKS = [
-  { label: 'News', href: '/journal/newswatch' },
+  { label: 'News', href: '/journal/news' },
   { label: 'Jobs & Careers', href: '/jobs' },
   { label: 'Compare Prices', href: '/prices' },
-  { label: 'Books', href: '/journal/e-books' },
+  { label: 'Books', href: '/journal/explorer-publications' },
   { label: 'Ask Kiambu Road', href: '/ask-kiambu-road' },
 ]
 

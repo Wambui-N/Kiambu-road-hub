@@ -17,17 +17,17 @@ export const metadata: Metadata = {
 const SECTION_ICONS: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number; style?: React.CSSProperties }>> = {
   'health-digest': Hospital,
   'dear-doctor': Stethoscope,
-  'this-n-that': Sparkles,
+  'lifestyle-blog': Sparkles,
   'prayer-verse': Heart,
   'reflections': Lightbulb,
   'home-beyond': Compass,
-  'nature-trivia': Leaf,
-  'business-notes': Briefcase,
-  'e-books': BookOpen,
+  'sponsored-features': Leaf,
+  'business-agency': Briefcase,
+  'explorer-publications': BookOpen,
 }
 
 export default function JournalPage() {
-  const sections = JOURNAL_SECTIONS.filter((s) => s.slug !== 'newswatch')
+  const sections = JOURNAL_SECTIONS.filter((s) => s.slug !== 'news')
 
   return (
     <div className="min-h-screen bg-brand-surface">

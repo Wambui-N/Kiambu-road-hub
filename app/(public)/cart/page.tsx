@@ -22,7 +22,7 @@ export default function CartPage() {
             <Link href="/shop" className="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors">
               Shop →
             </Link>
-            <Link href="/journal/e-books" className="inline-flex items-center border border-border px-6 py-3 rounded-xl text-sm font-semibold hover:bg-muted transition-colors">
+            <Link href="/journal/explorer-publications" className="inline-flex items-center border border-border px-6 py-3 rounded-xl text-sm font-semibold hover:bg-muted transition-colors">
               Publications →
             </Link>
           </div>

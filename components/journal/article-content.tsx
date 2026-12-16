@@ -147,7 +147,7 @@ function renderBlock(block: AnyBlock, key: React.Key): React.ReactNode {
       if (!hasVisibleText(block.content)) return null
       return (
         <div key={key}>
-          <blockquote className="border-l-4 border-primary/30 pl-4 italic text-muted-foreground">
+          <blockquote className="border-l-4 border-accent pl-4 font-display font-semibold text-xl leading-snug text-foreground">
             <InlineContent content={block.content} />
           </blockquote>
           {nestedChildren}
@@ -257,7 +257,7 @@ function renderBlock(block: AnyBlock, key: React.Key): React.ReactNode {
     }
 
     case 'divider':
-      return <hr key={key} className="border-border my-6" />
+      return <hr key={key} className="border-border/70 my-8" />
 
     default:
       return null

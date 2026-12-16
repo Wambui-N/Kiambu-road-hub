@@ -1,16 +1,16 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { JOURNAL_SECTIONS, SECTION_COLORS, JOURNAL_SECTION_INTROS } from '@/data/seed/categories'
-import { Calendar, Clock, MessageCircle, Share2, Megaphone, PenLine } from 'lucide-react'
+import { Megaphone, PenLine } from 'lucide-react'
 import type { Article } from '@/types/database'
 import AgencyServicesGrid from '@/components/journal/agency-services-grid'
 import RetreatPackagesGrid from '@/components/journal/retreat-packages-grid'
 import CommunityProgrammesGrid from '@/components/journal/community-programmes-grid'
 import StoreProductsGrid from '@/components/journal/store-products-grid'
 import BookListings from '@/components/journal/book-listings'
+import ArticleCard from '@/components/journal/article-card'
 import PageHero from '@/components/shared/page-hero'
 import { MAGAZINE_SECTION_IMAGES } from '@/data/hero-images'
 
@@ -66,66 +66,6 @@ async function getSectionArticles(sectionSlug: string): Promise<Article[]> {
   }
 }
 
-function ArticleCard({ article, sectionColor }: { article: Article; sectionColor: string }) {
-  const fallback = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80'
-  const imageUrl = article.cover_image_path
-    ? article.cover_image_path.startsWith('http')
-      ? article.cover_image_path
-      : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/article-media/${article.cover_image_path}`
-    : fallback
-
-  return (
-    <Link href={`/journal/article/${article.slug}`} className="group bg-white rounded-2xl border border-border overflow-hidden hover:border-primary hover:shadow-md transition-all flex flex-col">
-      <div className="relative h-48 overflow-hidden bg-muted shrink-0">
-        <Image
-          src={imageUrl}
-          alt={article.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-        <div className="absolute top-3 left-3">
-          <span
-            className="text-[10px] font-mono font-bold text-white px-2.5 py-1 rounded-full"
-            style={{ backgroundColor: sectionColor }}
-          >
-            {article.section?.name}
-          </span>
-        </div>
-      </div>
-      <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors leading-snug mb-2 line-clamp-2">
-          {article.title}
-        </h3>
-        {article.excerpt && (
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-3">
-            {article.excerpt}
-          </p>
-        )}
-        <div className="flex items-center justify-between mt-auto pt-2">
-          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            {article.published_at && (
-              <span className="flex items-center gap-1">
-                <Calendar className="w-3 h-3" />
-                {new Date(article.published_at).toLocaleDateString('en-KE', { month: 'short', day: 'numeric', year: 'numeric' })}
-              </span>
-            )}
-            {article.read_time_minutes && (
-              <span className="flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                {article.read_time_minutes} min
-              </span>
-            )}
-          </div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <MessageCircle className="w-3 h-3" />
-            <Share2 className="w-3 h-3" />
-          </div>
-        </div>
-      </div>
-    </Link>
-  )
-}
 
 export default async function JournalSectionPage({ params }: Props) {
   const { section: sectionSlug } = await params
@@ -138,45 +78,23 @@ export default async function JournalSectionPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-brand-surface">
-      {sectionSlug === 'health-digest' ? (
-        <section className="py-14" style={{ backgroundColor: sectionColor }}>
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-            <nav className="flex items-center gap-1.5 font-mono text-xs text-white/70 mb-4">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <span>/</span>
-              <Link href="/journal" className="hover:text-white">Magazine</Link>
-            </nav>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-2">{section.name}</h1>
-            <p className="text-white/85 text-lg mb-6">Wellness stories and articles from the experts</p>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-mono text-white/80">
-              {['Nutrition', 'Fitness', 'Lifestyle Diseases', 'Fertility', 'Ageing'].map((topic, i, arr) => (
-                <span key={topic} className="flex items-center gap-2">
-                  {topic}
-                  {i < arr.length - 1 && <span className="text-white/40 tracking-widest">········</span>}
-                </span>
-              ))}
-            </div>
+      <PageHero
+        size="medium"
+        image={MAGAZINE_SECTION_IMAGES[sectionSlug] ?? null}
+        label="Magazine"
+        title={section.name}
+        description={section.tagline}
+        breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Magazine', href: '/journal' }]}
+      >
+        {JOURNAL_SECTION_INTROS[sectionSlug as keyof typeof JOURNAL_SECTION_INTROS] && (
+          <div className="bg-black/40 backdrop-blur-sm border border-white/20 rounded-xl p-4 sm:p-5 max-w-xl">
+            <p className="text-white/90 text-sm leading-relaxed">
+              {JOURNAL_SECTION_INTROS[sectionSlug as keyof typeof JOURNAL_SECTION_INTROS]}
+            </p>
+            <p className="font-display font-semibold text-white mt-2">Happy reading, always!</p>
           </div>
-        </section>
-      ) : (
-        <PageHero
-          size="medium"
-          image={MAGAZINE_SECTION_IMAGES[sectionSlug] ?? null}
-          label="Magazine"
-          title={section.name}
-          description={section.tagline}
-          breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Magazine', href: '/journal' }]}
-        >
-          {JOURNAL_SECTION_INTROS[sectionSlug as keyof typeof JOURNAL_SECTION_INTROS] && (
-            <div className="bg-black/40 backdrop-blur-sm border border-white/20 rounded-xl p-4 sm:p-5 max-w-xl">
-              <p className="text-white/90 text-sm leading-relaxed">
-                {JOURNAL_SECTION_INTROS[sectionSlug as keyof typeof JOURNAL_SECTION_INTROS]}
-              </p>
-              <p className="font-display font-semibold text-white mt-2">Happy reading, always!</p>
-            </div>
-          )}
-        </PageHero>
-      )}
+        )}
+      </PageHero>
 
       {/* Large banner ad slot */}
       <div className="bg-muted border-b border-border py-4">

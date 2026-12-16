@@ -282,7 +282,7 @@ export const JOURNAL_SECTIONS = [
   { name: 'Prayer & Verse',          slug: 'prayer-verse',            tagline: 'Beyond the scriptures',                            sort_order: 4  },
   { name: 'Reflections',             slug: 'reflections',             tagline: 'A moment to think. A reason to hope.',             sort_order: 5  },
   { name: 'Explorer Publications',   slug: 'explorer-publications',   tagline: 'Read your way to a good life',                     sort_order: 6  },
-  { name: 'Home & Beyond',           slug: 'home-beyond',             tagline: 'Discover more. Explore more. Enjoy more.',         sort_order: 7  },
+  { name: 'Home & Away',           slug: 'home-away',             tagline: 'Discover more. Explore more. Enjoy more.',         sort_order: 7  },
   { name: 'Sponsored Features',      slug: 'sponsored-features',      tagline: 'Bits and pieces on nature and wildlife',           sort_order: 9  },
   { name: 'Business Agency',        slug: 'business-agency',         tagline: 'Quotes that mean business',                        sort_order: 10 },
   { name: 'Community Projects',     slug: 'community-projects',      tagline: 'Campaigns making a difference on Kiambu Road',     sort_order: 11 },

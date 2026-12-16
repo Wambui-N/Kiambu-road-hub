@@ -51,7 +51,7 @@
 
 :root {
   /* shadcn base — overridden with Kiambu Green palette */
-  --background: oklch(0.98 0.004 90);
+  --background: oklch(0.99 0.003 90);
   --foreground: oklch(0.12 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.12 0 0);
@@ -62,7 +62,7 @@
   --secondary: oklch(0.95 0.01 90);
   --secondary-foreground: oklch(0.25 0 0);
   --muted: oklch(0.95 0.005 90);
-  --muted-foreground: oklch(0.52 0.01 266);
+  --muted-foreground: oklch(0.40 0.014 266);
   --accent: oklch(0.76 0.14 75);            /* Warm Gold #E8A020 */
   --accent-foreground: oklch(0.12 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -76,7 +76,7 @@
   --brand-green-light: #2D9E58;
   --brand-gold: #E8A020;
   --brand-gold-dark: #C47F10;
-  --brand-surface: #F7F5F0;
+  --brand-surface: #FAFAF8;
   --brand-surface-dark: #1A1F16;
 
   /* Typography */

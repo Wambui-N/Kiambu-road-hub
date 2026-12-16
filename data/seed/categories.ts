@@ -299,7 +299,7 @@ export const SECTION_COLORS: Record<JournalSectionSlug, string> = {
   'prayer-verse':           '#A78BFA',
   'reflections':            '#F59E0B',
   'explorer-publications':  '#EF4444',
-  'home-beyond':            '#3B82F6',
+  'home-away':              '#3B82F6',
   'sponsored-features':     '#22C55E',
   'business-agency':        '#E8A020',
   'community-projects':     '#D97706',

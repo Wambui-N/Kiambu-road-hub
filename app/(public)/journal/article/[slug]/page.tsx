@@ -105,7 +105,7 @@ export default async function ArticleDetailPage({ params }: Props) {
     : fallback
 
   const articleUrl = `https://kiamburoad.com/journal/article/${slug}`
-  const isTravelSection = sectionSlug === 'home-beyond'
+  const isTravelSection = sectionSlug === 'home-away'
 
   return (
     <>

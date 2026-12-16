@@ -73,7 +73,7 @@ export const MAGAZINE_SECTION_IMAGES: Record<string, HeroImage> = {
   'prayer-verse': { src: pexels('6860482'), alt: 'A hand turning the pages of a Bible' },
   'reflections': { src: pexels('8970173'), alt: 'A sunset glowing through the trees' },
   'explorer-publications': { src: pexels('9490662'), alt: 'A stack of books on a table' },
-  'home-beyond': { src: pexels('36341341'), alt: 'A safari vehicle on a dirt road through the bush' },
+  'home-away': { src: pexels('36341341'), alt: 'A safari vehicle on a dirt road through the bush' },
   'sponsored-features': { src: pexels('9491008'), alt: 'Hands linked together in a show of unity' },
   'business-agency': { src: pexels('936137'), alt: 'Reading the business section of a newspaper' },
   'community-projects': { src: pexels('9432945'), alt: 'A group collaborating around a laptop' },

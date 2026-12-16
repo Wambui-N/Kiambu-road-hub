@@ -20,7 +20,7 @@ const SECTION_ICONS: Record<string, React.ComponentType<{ className?: string; st
   'lifestyle-blog': Sparkles,
   'prayer-verse': Heart,
   'reflections': Lightbulb,
-  'home-beyond': Compass,
+  'home-away': Compass,
   'sponsored-features': Leaf,
   'business-agency': Briefcase,
   'explorer-publications': BookOpen,

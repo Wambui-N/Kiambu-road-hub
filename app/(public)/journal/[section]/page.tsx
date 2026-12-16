@@ -19,7 +19,7 @@ import { MAGAZINE_SECTION_IMAGES } from '@/data/hero-images'
 // which is a plain section with no articles yet) falls through unchanged.
 const FUNCTIONAL_SLUGS = new Set([
   'business-agency',
-  'home-beyond',
+  'home-away',
   'community-projects',
   'explorer-publications',
 ])
@@ -112,7 +112,7 @@ export default async function JournalSectionPage({ params }: Props) {
         <div>
             {sectionSlug === 'business-agency' ? (
               <AgencyServicesGrid sectionColor={sectionColor} />
-            ) : sectionSlug === 'home-beyond' ? (
+            ) : sectionSlug === 'home-away' ? (
               <RetreatPackagesGrid sectionColor={sectionColor} />
             ) : sectionSlug === 'community-projects' ? (
               <CommunityProgrammesGrid sectionColor={sectionColor} />

@@ -47,7 +47,7 @@ export default async function RetreatPackagesGrid({ sectionColor }: { sectionCol
           return (
             <Link
               key={pkg.id}
-              href={`/journal/home-beyond/${pkg.slug}`}
+              href={`/journal/home-away/${pkg.slug}`}
               className="group bg-white rounded-2xl border border-border overflow-hidden hover:border-primary hover:shadow-md transition-all flex flex-col"
             >
               {imageUrl && (

@@ -25,7 +25,7 @@ async function getItem(sectionSlug: string, itemSlug: string) {
       const { data } = await supabase.from('agency_services').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'agency_service' as const, data: data as AgencyService } : null
     }
-    case 'home-beyond': {
+    case 'home-away': {
       const { data } = await supabase.from('retreat_packages').select('*').eq('slug', itemSlug).eq('status', 'published').single()
       return data ? { kind: 'retreat_package' as const, data: data as RetreatPackage } : null
     }
